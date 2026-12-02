@@ -1,0 +1,181 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>app Coverage Report > EstadoRemoto</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope: app<span class="separator">|</span>    <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">cl.duoc.vitairosm.data.remote</a>
+</div>
+
+<h1>Coverage Summary for Class: EstadoRemoto (cl.duoc.vitairosm.data.remote)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+<th class="coverageStat 
+">
+  Instruction, %
+</th>
+</tr>
+<tr>
+  <td class="name">EstadoRemoto</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+    <td class="coverageStat"/>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (3/3)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (21/21)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package cl.duoc.vitairosm.data.remote
+&nbsp;
+&nbsp;import com.google.gson.Gson
+&nbsp;import kotlinx.coroutines.CancellationException
+&nbsp;import kotlinx.coroutines.flow.MutableStateFlow
+&nbsp;import kotlinx.coroutines.flow.asStateFlow
+&nbsp;import kotlinx.coroutines.flow.update
+&nbsp;import kotlinx.coroutines.sync.Mutex
+&nbsp;import kotlinx.coroutines.sync.withLock
+&nbsp;import retrofit2.HttpException
+&nbsp;import java.io.IOException
+&nbsp;
+&nbsp;data class EstadoRemoto&lt;T&gt;(
+<b class="fc">&nbsp;    val datos: List&lt;T&gt; = emptyList(),</b>
+<b class="fc">&nbsp;    val cargando: Boolean = false,</b>
+<b class="fc">&nbsp;    val error: String? = null</b>
+&nbsp;)
+&nbsp;
+&nbsp;internal class ColeccionRemota&lt;T&gt;(private val nombre: String) {
+&nbsp;    private val operaciones = Mutex()
+&nbsp;    private val _estado = MutableStateFlow(EstadoRemoto&lt;T&gt;())
+&nbsp;    val estado = _estado.asStateFlow()
+&nbsp;
+&nbsp;    suspend fun ejecutar(actualizar: suspend (List&lt;T&gt;) -&gt; List&lt;T&gt;): String? = operaciones.withLock {
+&nbsp;        _estado.update { it.copy(cargando = true, error = null) }
+&nbsp;        try {
+&nbsp;            val datos = actualizar(_estado.value.datos)
+&nbsp;            _estado.value = EstadoRemoto(datos)
+&nbsp;            null
+&nbsp;        } catch (e: CancellationException) {
+&nbsp;            throw e
+&nbsp;        } catch (e: Exception) {
+&nbsp;            val mensaje = mensajeDeError(e, nombre)
+&nbsp;            _estado.update { it.copy(error = mensaje) }
+&nbsp;            mensaje
+&nbsp;        } finally {
+&nbsp;            _estado.update { it.copy(cargando = false) }
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    private fun mensajeDeError(error: Exception, nombre: String): String = when (error) {
+&nbsp;        is HttpException -&gt; when (error.code()) {
+&nbsp;            400 -&gt; detalle(error) ?: &quot;Revisa los datos ingresados.&quot;
+&nbsp;            404 -&gt; &quot;El elemento ya no existe. Actualiza la lista.&quot;
+&nbsp;            409 -&gt; detalle(error) ?: &quot;Hay un conflicto con los datos guardados. Actualiza e intenta de nuevo.&quot;
+&nbsp;            else -&gt; &quot;El servicio de $nombre respondió con un error (${error.code()}).&quot;
+&nbsp;        }
+&nbsp;        is IOException -&gt; &quot;No hay conexión con $nombre. Comprueba el servicio e inténtalo de nuevo.&quot;
+&nbsp;        else -&gt; &quot;No se pudo completar la operación en $nombre.&quot;
+&nbsp;    }
+&nbsp;
+&nbsp;    private fun detalle(error: HttpException): String? = try {
+&nbsp;        Gson().fromJson(error.response()?.errorBody()?.string(), Problema::class.java)?.detail
+&nbsp;            ?.takeUnless { it.isBlank() || it == &quot;Invalid request content.&quot; }
+&nbsp;    } catch (_: Exception) {
+&nbsp;        null
+&nbsp;    }
+&nbsp;
+&nbsp;    private data class Problema(val detail: String?)
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-12-01 14:50</div>
+</div>
+</body>
+</html>

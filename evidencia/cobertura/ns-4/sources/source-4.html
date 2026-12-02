@@ -1,0 +1,221 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>app Coverage Report > Cita</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope: app<span class="separator">|</span>    <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">cl.duoc.vitairosm.model</a>
+</div>
+
+<h1>Coverage Summary for Class: Cita (cl.duoc.vitairosm.model)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+<th class="coverageStat 
+">
+  Instruction, %
+</th>
+</tr>
+<tr>
+  <td class="name">Cita</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+    <td class="coverageStat"/>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (9/9)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (42/42)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package cl.duoc.vitairosm.model
+&nbsp;
+&nbsp;import com.google.gson.annotations.SerializedName
+&nbsp;
+&nbsp;data class Usuario(
+&nbsp;    val nombre: String,
+&nbsp;    val correo: String,
+&nbsp;    val claveHash: String,
+&nbsp;    val sal: String,
+&nbsp;    val edad: Int
+&nbsp;)
+&nbsp;
+&nbsp;data class RegistroEmocional(
+&nbsp;    @SerializedName(&quot;id&quot;) val id: String,
+&nbsp;    @SerializedName(&quot;animo&quot;) val animo: Int,
+&nbsp;    @SerializedName(&quot;dominio&quot;) val dominio: String,
+&nbsp;    @SerializedName(&quot;nota&quot;) val nota: String,
+&nbsp;    @SerializedName(&quot;fechaMillis&quot;) val fechaMillis: Long
+&nbsp;)
+&nbsp;
+&nbsp;enum class EstadoCita(val etiqueta: String) {
+&nbsp;    @SerializedName(&quot;PENDIENTE&quot;)
+&nbsp;    PENDIENTE(&quot;Pendiente&quot;),
+&nbsp;    @SerializedName(&quot;CONFIRMADA&quot;)
+&nbsp;    CONFIRMADA(&quot;Confirmada&quot;),
+&nbsp;    @SerializedName(&quot;CANCELADA&quot;)
+&nbsp;    CANCELADA(&quot;Cancelada&quot;)
+&nbsp;}
+&nbsp;
+<b class="fc">&nbsp;data class Cita(</b>
+<b class="fc">&nbsp;    @SerializedName(&quot;id&quot;) val id: String,</b>
+<b class="fc">&nbsp;    @SerializedName(&quot;profesionalId&quot;) val profesionalId: Int,</b>
+<b class="fc">&nbsp;    @SerializedName(&quot;fecha&quot;) val fecha: String,</b>
+<b class="fc">&nbsp;    @SerializedName(&quot;hora&quot;) val hora: String,</b>
+<b class="fc">&nbsp;    @SerializedName(&quot;motivo&quot;) val motivo: String,</b>
+<b class="fc">&nbsp;    @SerializedName(&quot;estado&quot;) val estado: EstadoCita,</b>
+<b class="fc">&nbsp;    @SerializedName(&quot;creadaMillis&quot;) val creadaMillis: Long,</b>
+<b class="fc">&nbsp;    @SerializedName(&quot;recordatorio&quot;) val recordatorio: Boolean</b>
+&nbsp;)
+&nbsp;
+&nbsp;data class Profesional(
+&nbsp;    val id: Int,
+&nbsp;    val nombre: String,
+&nbsp;    val especialidad: String,
+&nbsp;    val modalidad: String,
+&nbsp;    val horarios: List&lt;String&gt;
+&nbsp;)
+&nbsp;
+&nbsp;enum class AccionSugerida { NINGUNA, REGISTRO, RECURSOS, AGENDA, AYUDA }
+&nbsp;
+&nbsp;data class MensajeChat(
+&nbsp;    val id: String,
+&nbsp;    val esUsuario: Boolean,
+&nbsp;    val texto: String,
+&nbsp;    val fechaMillis: Long,
+&nbsp;    val accion: AccionSugerida
+&nbsp;)
+&nbsp;
+&nbsp;data class PreferenciasApp(
+&nbsp;    val onboardingAceptado: Boolean = false,
+&nbsp;    val sesionActiva: Boolean = false,
+&nbsp;    val modoOscuro: Boolean = false,
+&nbsp;    val recordatorios: Boolean = false,
+&nbsp;    val horaRecordatorio: String = &quot;20:00&quot;
+&nbsp;)
+&nbsp;
+&nbsp;data class LineaAyuda(
+&nbsp;    val nombre: String,
+&nbsp;    val visible: String,
+&nbsp;    val numero: String,
+&nbsp;    val descripcion: String
+&nbsp;)
+&nbsp;
+&nbsp;data class Recurso(
+&nbsp;    val titulo: String,
+&nbsp;    val resumen: String,
+&nbsp;    val detalle: String
+&nbsp;)
+&nbsp;
+&nbsp;data class Slot(val hora: String, val disponible: Boolean)
+&nbsp;
+&nbsp;data class Campo(
+&nbsp;    val valor: String = &quot;&quot;,
+&nbsp;    val error: String? = null,
+&nbsp;    val valido: Boolean = false
+&nbsp;) {
+&nbsp;    fun escribir(nuevo: String, validador: (String) -&gt; String?): Campo {
+&nbsp;        return if (error != null || valido) {
+&nbsp;            val e = validador(nuevo)
+&nbsp;            Campo(nuevo, e, e == null)
+&nbsp;        } else {
+&nbsp;            copy(valor = nuevo)
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    fun revisar(validador: (String) -&gt; String?): Campo {
+&nbsp;        val e = validador(valor)
+&nbsp;        return copy(error = e, valido = e == null)
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-12-01 14:50</div>
+</div>
+</body>
+</html>

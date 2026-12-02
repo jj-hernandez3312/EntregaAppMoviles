@@ -1,0 +1,202 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>app Coverage Report > Importacion</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope: app<span class="separator">|</span>    <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">cl.duoc.vitairosm.data.remote</a>
+</div>
+
+<h1>Coverage Summary for Class: Importacion (cl.duoc.vitairosm.data.remote)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+<th class="coverageStat 
+">
+  Instruction, %
+</th>
+</tr>
+<tr>
+  <td class="name">Importacion</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+    <td class="coverageStat"/>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (7/7)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package cl.duoc.vitairosm.data.remote
+&nbsp;
+&nbsp;import cl.duoc.vitairosm.BuildConfig
+&nbsp;import cl.duoc.vitairosm.model.Cita
+&nbsp;import cl.duoc.vitairosm.model.RegistroEmocional
+&nbsp;import com.google.gson.annotations.SerializedName
+&nbsp;import okhttp3.OkHttpClient
+&nbsp;import retrofit2.Retrofit
+&nbsp;import retrofit2.converter.gson.GsonConverterFactory
+&nbsp;import retrofit2.http.Body
+&nbsp;import retrofit2.http.DELETE
+&nbsp;import retrofit2.http.GET
+&nbsp;import retrofit2.http.Header
+&nbsp;import retrofit2.http.PATCH
+&nbsp;import retrofit2.http.POST
+&nbsp;import retrofit2.http.PUT
+&nbsp;import retrofit2.http.Path
+&nbsp;import java.util.concurrent.TimeUnit
+&nbsp;
+<b class="fc">&nbsp;internal data class Importacion&lt;T&gt;(@SerializedName(&quot;elementos&quot;) val elementos: List&lt;T&gt;)</b>
+&nbsp;
+&nbsp;internal interface BitacoraApi {
+&nbsp;    @GET(&quot;api/registros&quot;)
+&nbsp;    suspend fun listar(@Header(&quot;X-Instalacion&quot;) instalacion: String): List&lt;RegistroEmocional&gt;
+&nbsp;
+&nbsp;    @POST(&quot;api/registros&quot;)
+&nbsp;    suspend fun crear(@Header(&quot;X-Instalacion&quot;) instalacion: String, @Body registro: RegistroEmocional): RegistroEmocional
+&nbsp;
+&nbsp;    @PUT(&quot;api/registros/{id}&quot;)
+&nbsp;    suspend fun editar(@Header(&quot;X-Instalacion&quot;) instalacion: String, @Path(&quot;id&quot;) id: String, @Body registro: RegistroEmocional): RegistroEmocional
+&nbsp;
+&nbsp;    @DELETE(&quot;api/registros/{id}&quot;)
+&nbsp;    suspend fun eliminar(@Header(&quot;X-Instalacion&quot;) instalacion: String, @Path(&quot;id&quot;) id: String)
+&nbsp;
+&nbsp;    @DELETE(&quot;api/registros&quot;)
+&nbsp;    suspend fun limpiar(@Header(&quot;X-Instalacion&quot;) instalacion: String)
+&nbsp;
+&nbsp;    @POST(&quot;api/registros/importacion&quot;)
+&nbsp;    suspend fun importar(@Header(&quot;X-Instalacion&quot;) instalacion: String, @Body lote: Importacion&lt;RegistroEmocional&gt;)
+&nbsp;}
+&nbsp;
+&nbsp;internal interface AgendaApi {
+&nbsp;    @GET(&quot;api/citas&quot;)
+&nbsp;    suspend fun listar(@Header(&quot;X-Instalacion&quot;) instalacion: String): List&lt;Cita&gt;
+&nbsp;
+&nbsp;    @POST(&quot;api/citas&quot;)
+&nbsp;    suspend fun crear(@Header(&quot;X-Instalacion&quot;) instalacion: String, @Body cita: Cita): Cita
+&nbsp;
+&nbsp;    @PUT(&quot;api/citas/{id}&quot;)
+&nbsp;    suspend fun editar(@Header(&quot;X-Instalacion&quot;) instalacion: String, @Path(&quot;id&quot;) id: String, @Body cita: Cita): Cita
+&nbsp;
+&nbsp;    @PATCH(&quot;api/citas/{id}/cancelacion&quot;)
+&nbsp;    suspend fun cancelar(@Header(&quot;X-Instalacion&quot;) instalacion: String, @Path(&quot;id&quot;) id: String): Cita
+&nbsp;
+&nbsp;    @DELETE(&quot;api/citas/{id}&quot;)
+&nbsp;    suspend fun eliminar(@Header(&quot;X-Instalacion&quot;) instalacion: String, @Path(&quot;id&quot;) id: String)
+&nbsp;
+&nbsp;    @DELETE(&quot;api/citas&quot;)
+&nbsp;    suspend fun limpiar(@Header(&quot;X-Instalacion&quot;) instalacion: String)
+&nbsp;
+&nbsp;    @POST(&quot;api/citas/importacion&quot;)
+&nbsp;    suspend fun importar(@Header(&quot;X-Instalacion&quot;) instalacion: String, @Body lote: Importacion&lt;Cita&gt;)
+&nbsp;}
+&nbsp;
+&nbsp;internal object VitairosApi {
+&nbsp;    private val cliente = OkHttpClient.Builder()
+&nbsp;        .connectTimeout(5, TimeUnit.SECONDS)
+&nbsp;        .callTimeout(12, TimeUnit.SECONDS)
+&nbsp;        .build()
+&nbsp;
+&nbsp;    val bitacora: BitacoraApi by lazy { crear(BuildConfig.BITACORA_URL, BitacoraApi::class.java) }
+&nbsp;    val agenda: AgendaApi by lazy { crear(BuildConfig.AGENDA_URL, AgendaApi::class.java) }
+&nbsp;    val openLibrary: OpenLibraryApi by lazy { crear(&quot;https://openlibrary.org/&quot;, OpenLibraryApi::class.java) }
+&nbsp;
+&nbsp;    private fun &lt;T&gt; crear(url: String, servicio: Class&lt;T&gt;): T = Retrofit.Builder()
+&nbsp;        .baseUrl(url)
+&nbsp;        .client(cliente)
+&nbsp;        .addConverterFactory(GsonConverterFactory.create())
+&nbsp;        .build()
+&nbsp;        .create(servicio)
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-12-01 14:50</div>
+</div>
+</body>
+</html>

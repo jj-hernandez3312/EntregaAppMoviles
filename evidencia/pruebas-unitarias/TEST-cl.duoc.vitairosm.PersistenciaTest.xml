@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cl.duoc.vitairosm.PersistenciaTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-01T17:50:54.528Z" hostname="ANTAURI" time="0.185">
+  <properties/>
+  <testcase name="borrarEsReintentableYElLimiteDelChatSeRespeta" classname="cl.duoc.vitairosm.PersistenciaTest" time="0.087"/>
+  <testcase name="conservaLaCopiaLocalSiFallaLaImportacionYReintentaSinDuplicar" classname="cl.duoc.vitairosm.PersistenciaTest" time="0.008"/>
+  <testcase name="eliminarAdmiteUn404YComunicaOtrosErrores" classname="cl.duoc.vitairosm.PersistenciaTest" time="0.09"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

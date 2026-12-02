@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cl.duoc.vitairosm.ValidadoresTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-01T17:50:54.736Z" hostname="ANTAURI" time="0.009">
+  <properties/>
+  <testcase name="correo_y_edad" classname="cl.duoc.vitairosm.ValidadoresTest" time="0.001"/>
+  <testcase name="disponibilidad_excluye_domingos_y_horas_pasadas" classname="cl.duoc.vitairosm.ValidadoresTest" time="0.0"/>
+  <testcase name="deteccion_de_riesgo_y_respuesta_de_ayuda" classname="cl.duoc.vitairosm.ValidadoresTest" time="0.0"/>
+  <testcase name="hash_es_determinista_y_depende_de_la_sal" classname="cl.duoc.vitairosm.ValidadoresTest" time="0.001"/>
+  <testcase name="campo_valida_en_vivo_solo_tras_primer_error" classname="cl.duoc.vitairosm.ValidadoresTest" time="0.002"/>
+  <testcase name="clave_y_confirmacion" classname="cl.duoc.vitairosm.ValidadoresTest" time="0.0"/>
+  <testcase name="registro_emocional_y_hora" classname="cl.duoc.vitairosm.ValidadoresTest" time="0.0"/>
+  <testcase name="nombre_valido_e_invalido" classname="cl.duoc.vitairosm.ValidadoresTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

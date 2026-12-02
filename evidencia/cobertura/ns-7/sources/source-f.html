@@ -1,0 +1,284 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>app Coverage Report > RegistroUsuarioUiState</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope: app<span class="separator">|</span>    <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">cl.duoc.vitairosm.viewmodel</a>
+</div>
+
+<h1>Coverage Summary for Class: RegistroUsuarioUiState (cl.duoc.vitairosm.viewmodel)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+<th class="coverageStat 
+">
+  Instruction, %
+</th>
+</tr>
+<tr>
+  <td class="name">RegistroUsuarioUiState</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (2/2)
+  </span>
+</td>
+    <td class="coverageStat"/>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (12/12)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (145/145)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package cl.duoc.vitairosm.viewmodel
+&nbsp;
+&nbsp;import androidx.lifecycle.ViewModel
+&nbsp;import androidx.lifecycle.viewModelScope
+&nbsp;import cl.duoc.vitairosm.data.VitairosRepository
+&nbsp;import cl.duoc.vitairosm.model.Campo
+&nbsp;import cl.duoc.vitairosm.model.Usuario
+&nbsp;import cl.duoc.vitairosm.util.Seguridad
+&nbsp;import cl.duoc.vitairosm.validacion.Validadores
+&nbsp;import kotlinx.coroutines.delay
+&nbsp;import kotlinx.coroutines.flow.MutableStateFlow
+&nbsp;import kotlinx.coroutines.flow.StateFlow
+&nbsp;import kotlinx.coroutines.flow.asStateFlow
+&nbsp;import kotlinx.coroutines.flow.first
+&nbsp;import kotlinx.coroutines.flow.update
+&nbsp;import kotlinx.coroutines.launch
+&nbsp;
+&nbsp;data class LoginUiState(
+&nbsp;    val correo: Campo = Campo(),
+&nbsp;    val clave: Campo = Campo(),
+&nbsp;    val cargando: Boolean = false,
+&nbsp;    val errorGeneral: String? = null
+&nbsp;)
+&nbsp;
+&nbsp;data class RegistroUsuarioUiState(
+<b class="fc">&nbsp;    val nombre: Campo = Campo(),</b>
+<b class="fc">&nbsp;    val correo: Campo = Campo(),</b>
+<b class="fc">&nbsp;    val edad: Campo = Campo(),</b>
+<b class="fc">&nbsp;    val clave: Campo = Campo(),</b>
+<b class="fc">&nbsp;    val confirmar: Campo = Campo(),</b>
+<b class="fc">&nbsp;    val aceptaTerminos: Boolean = false,</b>
+<b class="fc">&nbsp;    val errorTerminos: String? = null,</b>
+<b class="fc">&nbsp;    val cargando: Boolean = false</b>
+&nbsp;) {
+&nbsp;    val progreso: Float
+<b class="fc">&nbsp;        get() = listOf(</b>
+<b class="fc">&nbsp;            nombre.valido, correo.valido, edad.valido,</b>
+<b class="fc">&nbsp;            clave.valido, confirmar.valido, aceptaTerminos</b>
+<b class="fc">&nbsp;        ).count { it } / 6f</b>
+&nbsp;}
+&nbsp;
+&nbsp;class AuthViewModel(private val repo: VitairosRepository) : ViewModel() {
+&nbsp;
+&nbsp;    private val _login = MutableStateFlow(LoginUiState())
+&nbsp;    val login: StateFlow&lt;LoginUiState&gt; = _login.asStateFlow()
+&nbsp;
+&nbsp;    private val _registro = MutableStateFlow(RegistroUsuarioUiState())
+&nbsp;    val registro: StateFlow&lt;RegistroUsuarioUiState&gt; = _registro.asStateFlow()
+&nbsp;
+&nbsp;    fun onLoginCorreo(v: String) = _login.update { it.copy(correo = it.correo.escribir(v, Validadores::correo), errorGeneral = null) }
+&nbsp;    fun onLoginCorreoBlur() = _login.update { it.copy(correo = it.correo.revisar(Validadores::correo)) }
+&nbsp;    fun onLoginClave(v: String) = _login.update { it.copy(clave = it.clave.escribir(v, Validadores::claveLogin), errorGeneral = null) }
+&nbsp;    fun onLoginClaveBlur() = _login.update { it.copy(clave = it.clave.revisar(Validadores::claveLogin)) }
+&nbsp;
+&nbsp;    fun iniciarSesion(onOk: () -&gt; Unit) {
+&nbsp;        val correo = _login.value.correo.revisar(Validadores::correo)
+&nbsp;        val clave = _login.value.clave.revisar(Validadores::claveLogin)
+&nbsp;        _login.update { it.copy(correo = correo, clave = clave, errorGeneral = null) }
+&nbsp;        if (correo.error != null || clave.error != null) return
+&nbsp;
+&nbsp;        viewModelScope.launch {
+&nbsp;            _login.update { it.copy(cargando = true) }
+&nbsp;            delay(700)
+&nbsp;            val usuario = repo.usuario.first()
+&nbsp;            val valido = usuario != null &amp;&amp;
+&nbsp;                usuario.correo == correo.valor.trim().lowercase() &amp;&amp;
+&nbsp;                Seguridad.hash(clave.valor, usuario.sal) == usuario.claveHash
+&nbsp;            if (valido) {
+&nbsp;                repo.iniciarSesion()
+&nbsp;                _login.value = LoginUiState()
+&nbsp;                onOk()
+&nbsp;            } else {
+&nbsp;                _login.update {
+&nbsp;                    it.copy(
+&nbsp;                        cargando = false,
+&nbsp;                        errorGeneral = if (usuario == null) {
+&nbsp;                            &quot;No hay un perfil en este dispositivo. Crea uno de prueba.&quot;
+&nbsp;                        } else {
+&nbsp;                            &quot;Correo o contraseña incorrectos&quot;
+&nbsp;                        }
+&nbsp;                    )
+&nbsp;                }
+&nbsp;            }
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    fun onNombre(v: String) = _registro.update { it.copy(nombre = it.nombre.escribir(v, Validadores::nombre)) }
+&nbsp;    fun onNombreBlur() = _registro.update { it.copy(nombre = it.nombre.revisar(Validadores::nombre)) }
+&nbsp;    fun onCorreo(v: String) = _registro.update { it.copy(correo = it.correo.escribir(v, Validadores::correo)) }
+&nbsp;    fun onCorreoBlur() = _registro.update { it.copy(correo = it.correo.revisar(Validadores::correo)) }
+&nbsp;
+&nbsp;    fun onEdad(v: String) {
+&nbsp;        val soloDigitos = v.filter { it.isDigit() }.take(2)
+&nbsp;        _registro.update { it.copy(edad = it.edad.escribir(soloDigitos, Validadores::edad)) }
+&nbsp;    }
+&nbsp;
+&nbsp;    fun onEdadBlur() = _registro.update { it.copy(edad = it.edad.revisar(Validadores::edad)) }
+&nbsp;
+&nbsp;    fun onClave(v: String) {
+&nbsp;        _registro.update { s -&gt;
+&nbsp;            val clave = s.clave.escribir(v, Validadores::clave)
+&nbsp;            val confirmar = if (s.confirmar.valido || s.confirmar.error != null) {
+&nbsp;                s.confirmar.revisar { Validadores.confirmarClave(clave.valor, it) }
+&nbsp;            } else {
+&nbsp;                s.confirmar
+&nbsp;            }
+&nbsp;            s.copy(clave = clave, confirmar = confirmar)
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    fun onClaveBlur() = _registro.update { it.copy(clave = it.clave.revisar(Validadores::clave)) }
+&nbsp;
+&nbsp;    fun onConfirmar(v: String) {
+&nbsp;        _registro.update { s -&gt;
+&nbsp;            s.copy(confirmar = s.confirmar.escribir(v) { Validadores.confirmarClave(s.clave.valor, it) })
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    fun onConfirmarBlur() {
+&nbsp;        _registro.update { s -&gt;
+&nbsp;            s.copy(confirmar = s.confirmar.revisar { Validadores.confirmarClave(s.clave.valor, it) })
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    fun onTerminos(v: Boolean) = _registro.update { it.copy(aceptaTerminos = v, errorTerminos = null) }
+&nbsp;
+&nbsp;    fun crearPerfil(onOk: () -&gt; Unit) {
+&nbsp;        val s = _registro.value
+&nbsp;        val nombre = s.nombre.revisar(Validadores::nombre)
+&nbsp;        val correo = s.correo.revisar(Validadores::correo)
+&nbsp;        val edad = s.edad.revisar(Validadores::edad)
+&nbsp;        val clave = s.clave.revisar(Validadores::clave)
+&nbsp;        val confirmar = s.confirmar.revisar { Validadores.confirmarClave(clave.valor, it) }
+&nbsp;        val errorTerminos = Validadores.terminos(s.aceptaTerminos)
+&nbsp;        _registro.update {
+&nbsp;            it.copy(nombre = nombre, correo = correo, edad = edad, clave = clave, confirmar = confirmar, errorTerminos = errorTerminos)
+&nbsp;        }
+&nbsp;        val hayErrores = listOf(nombre.error, correo.error, edad.error, clave.error, confirmar.error, errorTerminos).any { it != null }
+&nbsp;        if (hayErrores) return
+&nbsp;
+&nbsp;        viewModelScope.launch {
+&nbsp;            _registro.update { it.copy(cargando = true) }
+&nbsp;            delay(700)
+&nbsp;            val sal = Seguridad.generarSal()
+&nbsp;            repo.registrarUsuario(
+&nbsp;                Usuario(
+&nbsp;                    nombre = nombre.valor.trim(),
+&nbsp;                    correo = correo.valor.trim().lowercase(),
+&nbsp;                    claveHash = Seguridad.hash(clave.valor, sal),
+&nbsp;                    sal = sal,
+&nbsp;                    edad = edad.valor.toInt()
+&nbsp;                )
+&nbsp;            )
+&nbsp;            _registro.value = RegistroUsuarioUiState()
+&nbsp;            onOk()
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    fun limpiar() {
+&nbsp;        _login.value = LoginUiState()
+&nbsp;        _registro.value = RegistroUsuarioUiState()
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-12-01 14:50</div>
+</div>
+</body>
+</html>

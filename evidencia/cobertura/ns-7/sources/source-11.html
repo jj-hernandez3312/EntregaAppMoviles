@@ -1,0 +1,259 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>app Coverage Report > SesionUiState</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope: app<span class="separator">|</span>    <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">cl.duoc.vitairosm.viewmodel</a>
+</div>
+
+<h1>Coverage Summary for Class: SesionUiState (cl.duoc.vitairosm.viewmodel)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+<th class="coverageStat 
+">
+  Instruction, %
+</th>
+</tr>
+<tr>
+  <td class="name">SesionUiState</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+    <td class="coverageStat"/>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (9/9)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (89/89)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package cl.duoc.vitairosm.viewmodel
+&nbsp;
+&nbsp;import androidx.lifecycle.ViewModel
+&nbsp;import androidx.lifecycle.viewModelScope
+&nbsp;import cl.duoc.vitairosm.data.VitairosRepository
+&nbsp;import cl.duoc.vitairosm.model.Campo
+&nbsp;import cl.duoc.vitairosm.model.PreferenciasApp
+&nbsp;import cl.duoc.vitairosm.model.Usuario
+&nbsp;import cl.duoc.vitairosm.validacion.Validadores
+&nbsp;import kotlinx.coroutines.flow.MutableStateFlow
+&nbsp;import kotlinx.coroutines.flow.StateFlow
+&nbsp;import kotlinx.coroutines.flow.asStateFlow
+&nbsp;import kotlinx.coroutines.flow.combine
+&nbsp;import kotlinx.coroutines.flow.update
+&nbsp;import kotlinx.coroutines.launch
+&nbsp;import java.io.IOException
+&nbsp;
+&nbsp;data class SesionUiState(
+<b class="fc">&nbsp;    val cargado: Boolean = false,</b>
+<b class="fc">&nbsp;    val prefs: PreferenciasApp = PreferenciasApp(),</b>
+<b class="fc">&nbsp;    val usuario: Usuario? = null,</b>
+<b class="fc">&nbsp;    val avisoAceptado: Boolean = false,</b>
+<b class="fc">&nbsp;    val errorAviso: String? = null,</b>
+<b class="fc">&nbsp;    val hora: Campo = Campo(PreferenciasApp().horaRecordatorio, valido = true),</b>
+<b class="fc">&nbsp;    val hayDatosLocales: Boolean = false,</b>
+<b class="fc">&nbsp;    val operandoDatos: Boolean = false,</b>
+<b class="fc">&nbsp;    val mensaje: String? = null</b>
+&nbsp;)
+&nbsp;
+&nbsp;class SesionViewModel(private val repo: VitairosRepository) : ViewModel() {
+&nbsp;    private val _estado = MutableStateFlow(SesionUiState())
+&nbsp;    val estado: StateFlow&lt;SesionUiState&gt; = _estado.asStateFlow()
+&nbsp;    private var horaCargada = false
+&nbsp;
+&nbsp;    init {
+&nbsp;        viewModelScope.launch {
+&nbsp;            combine(repo.preferencias, repo.usuario, repo.hayDatosLocales, ::Triple).collect { (p, u, locales) -&gt;
+&nbsp;                _estado.update {
+&nbsp;                    it.copy(
+&nbsp;                        cargado = true,
+&nbsp;                        prefs = p,
+&nbsp;                        usuario = u,
+&nbsp;                        hayDatosLocales = locales,
+&nbsp;                        hora = if (horaCargada) it.hora else Campo(p.horaRecordatorio, valido = true)
+&nbsp;                    )
+&nbsp;                }
+&nbsp;                horaCargada = true
+&nbsp;            }
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    fun onAvisoChange(valor: Boolean) {
+&nbsp;        _estado.update { it.copy(avisoAceptado = valor, errorAviso = null) }
+&nbsp;    }
+&nbsp;
+&nbsp;    fun confirmarAviso(onOk: () -&gt; Unit) {
+&nbsp;        if (!_estado.value.avisoAceptado) {
+&nbsp;            _estado.update { it.copy(errorAviso = Validadores.terminos(false)) }
+&nbsp;            return
+&nbsp;        }
+&nbsp;        viewModelScope.launch {
+&nbsp;            repo.aceptarOnboarding()
+&nbsp;            onOk()
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    fun cerrarSesion(onOk: () -&gt; Unit) {
+&nbsp;        viewModelScope.launch {
+&nbsp;            repo.cerrarSesion()
+&nbsp;            onOk()
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    fun onModoOscuro(activado: Boolean) {
+&nbsp;        viewModelScope.launch { repo.guardarModoOscuro(activado) }
+&nbsp;    }
+&nbsp;
+&nbsp;    fun onRecordatorios(activado: Boolean) {
+&nbsp;        viewModelScope.launch { repo.guardarRecordatorios(activado) }
+&nbsp;    }
+&nbsp;
+&nbsp;    fun onPermisoDenegado() {
+&nbsp;        viewModelScope.launch { repo.guardarRecordatorios(false) }
+&nbsp;        mostrarMensaje(&quot;Sin permiso de notificaciones no se pueden enviar recordatorios&quot;)
+&nbsp;    }
+&nbsp;
+&nbsp;    fun onHoraChange(valor: String) {
+&nbsp;        _estado.update { it.copy(hora = it.hora.escribir(valor.take(5), Validadores::hora)) }
+&nbsp;    }
+&nbsp;
+&nbsp;    fun onHoraBlur() {
+&nbsp;        _estado.update { it.copy(hora = it.hora.revisar(Validadores::hora)) }
+&nbsp;    }
+&nbsp;
+&nbsp;    fun guardarHora() {
+&nbsp;        val hora = _estado.value.hora.revisar(Validadores::hora)
+&nbsp;        _estado.update { it.copy(hora = hora) }
+&nbsp;        if (hora.error != null) return
+&nbsp;        viewModelScope.launch {
+&nbsp;            repo.guardarHora(hora.valor)
+&nbsp;            mostrarMensaje(&quot;Hora de recordatorio guardada: ${hora.valor}&quot;)
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    fun cargarDatosPrueba() {
+&nbsp;        operarDatos(&quot;Datos sintéticos cargados&quot;, repo::cargarDatosPrueba)
+&nbsp;    }
+&nbsp;
+&nbsp;    fun importarDatosLocales() {
+&nbsp;        operarDatos(&quot;Registros y citas locales importados&quot;, repo::importarDatosLocales)
+&nbsp;    }
+&nbsp;
+&nbsp;    fun borrarDatos() {
+&nbsp;        operarDatos(&quot;Registros, citas y conversación eliminados&quot;, repo::borrarDatos)
+&nbsp;    }
+&nbsp;
+&nbsp;    private fun operarDatos(exito: String, operacion: suspend () -&gt; String?) {
+&nbsp;        if (_estado.value.operandoDatos) return
+&nbsp;        _estado.update { it.copy(operandoDatos = true) }
+&nbsp;        viewModelScope.launch {
+&nbsp;            try {
+&nbsp;                mostrarMensaje(operacion() ?: exito)
+&nbsp;            } catch (_: IOException) {
+&nbsp;                mostrarMensaje(&quot;No se pudo acceder a los datos locales.&quot;)
+&nbsp;            } finally {
+&nbsp;                _estado.update { it.copy(operandoDatos = false) }
+&nbsp;            }
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    fun mostrarMensaje(texto: String) {
+&nbsp;        _estado.update { it.copy(mensaje = texto) }
+&nbsp;    }
+&nbsp;
+&nbsp;    fun limpiarMensaje() {
+&nbsp;        _estado.update { it.copy(mensaje = null) }
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-12-01 14:50</div>
+</div>
+</body>
+</html>

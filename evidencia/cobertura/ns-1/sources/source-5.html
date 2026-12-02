@@ -1,0 +1,161 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>app Coverage Report > TemaLectura</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope: app<span class="separator">|</span>    <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">cl.duoc.vitairosm.data</a>
+</div>
+
+<h1>Coverage Summary for Class: TemaLectura (cl.duoc.vitairosm.data)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+<th class="coverageStat 
+">
+  Instruction, %
+</th>
+</tr>
+<tr>
+  <td class="name">TemaLectura</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (2/2)
+  </span>
+</td>
+    <td class="coverageStat"/>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (4/4)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (44/44)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package cl.duoc.vitairosm.data
+&nbsp;
+&nbsp;import cl.duoc.vitairosm.data.remote.OpenLibraryApi
+&nbsp;import cl.duoc.vitairosm.data.remote.VitairosApi
+&nbsp;
+<b class="fc">&nbsp;enum class TemaLectura(val etiqueta: String, internal val consulta: String) {</b>
+<b class="fc">&nbsp;    HABITOS(&quot;Hábitos&quot;, &quot;habits&quot;),</b>
+<b class="fc">&nbsp;    SUENO(&quot;Sueño&quot;, &quot;sleep habits&quot;),</b>
+<b class="fc">&nbsp;    ESTRES(&quot;Estrés&quot;, &quot;stress management&quot;)</b>
+&nbsp;}
+&nbsp;
+&nbsp;data class Lectura(val titulo: String, val autores: List&lt;String&gt;, val url: String)
+&nbsp;
+&nbsp;class LecturasRepository internal constructor(
+&nbsp;    private val api: OpenLibraryApi,
+&nbsp;    private val ahora: () -&gt; Long = System::currentTimeMillis
+&nbsp;) {
+&nbsp;    constructor() : this(VitairosApi.openLibrary)
+&nbsp;
+&nbsp;    private data class Entrada(val guardadaEn: Long, val libros: List&lt;Lectura&gt;)
+&nbsp;
+&nbsp;    private val cache = mutableMapOf&lt;TemaLectura, Entrada&gt;()
+&nbsp;    private val obra = Regex(&quot;OL[0-9]+W&quot;)
+&nbsp;
+&nbsp;    suspend fun buscar(tema: TemaLectura): List&lt;Lectura&gt; {
+&nbsp;        cache[tema]?.let {
+&nbsp;            if (ahora() - it.guardadaEn in 0 until 300_000L) return it.libros
+&nbsp;        }
+&nbsp;        val libros = api.buscar(tema.consulta).resultados.orEmpty().mapNotNull { resultado -&gt;
+&nbsp;            val clave = resultado.clave?.removePrefix(&quot;/works/&quot;) ?: return@mapNotNull null
+&nbsp;            val titulo = resultado.titulo?.trim()?.takeIf { it.isNotEmpty() } ?: return@mapNotNull null
+&nbsp;            if (!obra.matches(clave)) return@mapNotNull null
+&nbsp;            val autores = resultado.autores.orEmpty().mapNotNull { it?.trim()?.takeIf(String::isNotEmpty) }
+&nbsp;                .distinct().take(3)
+&nbsp;            Lectura(titulo, autores, &quot;https://openlibrary.org/works/$clave&quot;)
+&nbsp;        }.distinctBy { it.url }.take(6)
+&nbsp;        cache[tema] = Entrada(ahora(), libros)
+&nbsp;        return libros
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-12-01 14:50</div>
+</div>
+</body>
+</html>

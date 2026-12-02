@@ -1,0 +1,342 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>app Coverage Report > VitairosRepositoryKt</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope: app<span class="separator">|</span>    <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">cl.duoc.vitairosm.data</a>
+</div>
+
+<h1>Coverage Summary for Class: VitairosRepositoryKt (cl.duoc.vitairosm.data)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+<th class="coverageStat 
+">
+  Instruction, %
+</th>
+</tr>
+<tr>
+  <td class="name">VitairosRepositoryKt</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+    <td class="coverageStat"/>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/7)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package cl.duoc.vitairosm.data
+&nbsp;
+&nbsp;import android.content.Context
+&nbsp;import androidx.datastore.core.DataStore
+&nbsp;import androidx.datastore.preferences.core.Preferences
+&nbsp;import androidx.datastore.preferences.core.booleanPreferencesKey
+&nbsp;import androidx.datastore.preferences.core.edit
+&nbsp;import androidx.datastore.preferences.core.emptyPreferences
+&nbsp;import androidx.datastore.preferences.core.stringPreferencesKey
+&nbsp;import androidx.datastore.preferences.preferencesDataStore
+&nbsp;import cl.duoc.vitairosm.data.remote.AgendaApi
+&nbsp;import cl.duoc.vitairosm.data.remote.BitacoraApi
+&nbsp;import cl.duoc.vitairosm.data.remote.ColeccionRemota
+&nbsp;import cl.duoc.vitairosm.data.remote.Importacion
+&nbsp;import cl.duoc.vitairosm.data.remote.VitairosApi
+&nbsp;import cl.duoc.vitairosm.model.Cita
+&nbsp;import cl.duoc.vitairosm.model.MensajeChat
+&nbsp;import cl.duoc.vitairosm.model.PreferenciasApp
+&nbsp;import cl.duoc.vitairosm.model.RegistroEmocional
+&nbsp;import cl.duoc.vitairosm.model.Usuario
+&nbsp;import kotlinx.coroutines.flow.Flow
+&nbsp;import kotlinx.coroutines.flow.catch
+&nbsp;import kotlinx.coroutines.flow.first
+&nbsp;import kotlinx.coroutines.flow.map
+&nbsp;import kotlinx.coroutines.async
+&nbsp;import kotlinx.coroutines.coroutineScope
+&nbsp;import retrofit2.HttpException
+&nbsp;import java.io.IOException
+&nbsp;import java.util.UUID
+&nbsp;
+<b class="nc">&nbsp;private val Context.dataStore: DataStore&lt;Preferences&gt; by preferencesDataStore(name = &quot;vitairos_prefs&quot;)</b>
+&nbsp;
+&nbsp;class VitairosRepository internal constructor(
+&nbsp;    private val ds: DataStore&lt;Preferences&gt;,
+&nbsp;    private val apiBitacora: Lazy&lt;BitacoraApi&gt;,
+&nbsp;    private val apiAgenda: Lazy&lt;AgendaApi&gt;
+&nbsp;) {
+&nbsp;    constructor(context: Context) : this(
+&nbsp;        context.applicationContext.dataStore,
+&nbsp;        lazy { VitairosApi.bitacora },
+&nbsp;        lazy { VitairosApi.agenda }
+&nbsp;    )
+&nbsp;
+&nbsp;    private val bitacora = ColeccionRemota&lt;RegistroEmocional&gt;(&quot;Bitácora&quot;)
+&nbsp;    private val agenda = ColeccionRemota&lt;Cita&gt;(&quot;Agenda&quot;)
+&nbsp;
+&nbsp;    private object K {
+&nbsp;        val ONBOARDING = booleanPreferencesKey(&quot;onboarding&quot;)
+&nbsp;        val SESION = booleanPreferencesKey(&quot;sesion&quot;)
+&nbsp;        val OSCURO = booleanPreferencesKey(&quot;modo_oscuro&quot;)
+&nbsp;        val RECORDATORIOS = booleanPreferencesKey(&quot;recordatorios&quot;)
+&nbsp;        val HORA = stringPreferencesKey(&quot;hora_recordatorio&quot;)
+&nbsp;        val USUARIO = stringPreferencesKey(&quot;usuario&quot;)
+&nbsp;        val REGISTROS = stringPreferencesKey(&quot;registros&quot;)
+&nbsp;        val CITAS = stringPreferencesKey(&quot;citas&quot;)
+&nbsp;        val CHAT = stringPreferencesKey(&quot;chat&quot;)
+&nbsp;        val INSTALACION = stringPreferencesKey(&quot;instalacion_remota&quot;)
+&nbsp;    }
+&nbsp;
+&nbsp;    private val datos: Flow&lt;Preferences&gt; = ds.data.catch { e -&gt;
+&nbsp;        if (e is IOException) emit(emptyPreferences()) else throw e
+&nbsp;    }
+&nbsp;
+&nbsp;    val preferencias: Flow&lt;PreferenciasApp&gt; = datos.map { p -&gt;
+&nbsp;        PreferenciasApp(
+&nbsp;            onboardingAceptado = p[K.ONBOARDING] ?: false,
+&nbsp;            sesionActiva = p[K.SESION] ?: false,
+&nbsp;            modoOscuro = p[K.OSCURO] ?: false,
+&nbsp;            recordatorios = p[K.RECORDATORIOS] ?: false,
+&nbsp;            horaRecordatorio = p[K.HORA] ?: &quot;20:00&quot;
+&nbsp;        )
+&nbsp;    }
+&nbsp;
+&nbsp;    val usuario: Flow&lt;Usuario?&gt; = datos.map { leerUsuario(it[K.USUARIO]) }
+&nbsp;
+&nbsp;    val estadoBitacora = bitacora.estado
+&nbsp;    val estadoAgenda = agenda.estado
+&nbsp;
+&nbsp;    val registros = estadoBitacora.map { it.datos }
+&nbsp;    val citas = estadoAgenda.map { it.datos }
+&nbsp;
+&nbsp;    val chat: Flow&lt;List&lt;MensajeChat&gt;&gt; = datos.map { leerChat(it[K.CHAT]) }
+&nbsp;
+&nbsp;    suspend fun aceptarOnboarding() {
+&nbsp;        ds.edit { it[K.ONBOARDING] = true }
+&nbsp;    }
+&nbsp;
+&nbsp;    suspend fun registrarUsuario(usuario: Usuario) {
+&nbsp;        ds.edit {
+&nbsp;            it[K.USUARIO] = usuarioAJson(usuario)
+&nbsp;            it[K.SESION] = true
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    suspend fun iniciarSesion() {
+&nbsp;        ds.edit { it[K.SESION] = true }
+&nbsp;    }
+&nbsp;
+&nbsp;    suspend fun cerrarSesion() {
+&nbsp;        ds.edit { it[K.SESION] = false }
+&nbsp;    }
+&nbsp;
+&nbsp;    suspend fun guardarModoOscuro(activado: Boolean) {
+&nbsp;        ds.edit { it[K.OSCURO] = activado }
+&nbsp;    }
+&nbsp;
+&nbsp;    suspend fun guardarRecordatorios(activado: Boolean) {
+&nbsp;        ds.edit { it[K.RECORDATORIOS] = activado }
+&nbsp;    }
+&nbsp;
+&nbsp;    suspend fun guardarHora(hora: String) {
+&nbsp;        ds.edit { it[K.HORA] = hora }
+&nbsp;    }
+&nbsp;
+&nbsp;    private suspend fun instalacion(): String {
+&nbsp;        ds.data.first()[K.INSTALACION]?.let { return it }
+&nbsp;        val preferencias = ds.edit {
+&nbsp;            if (it[K.INSTALACION] == null) it[K.INSTALACION] = UUID.randomUUID().toString()
+&nbsp;        }
+&nbsp;        return checkNotNull(preferencias[K.INSTALACION])
+&nbsp;    }
+&nbsp;
+&nbsp;    suspend fun recargarBitacora() = bitacora.ejecutar {
+&nbsp;        apiBitacora.value.listar(instalacion())
+&nbsp;    }
+&nbsp;
+&nbsp;    suspend fun recargarAgenda() = agenda.ejecutar {
+&nbsp;        apiAgenda.value.listar(instalacion())
+&nbsp;    }
+&nbsp;
+&nbsp;    suspend fun guardarRegistro(registro: RegistroEmocional, editar: Boolean) = bitacora.ejecutar { lista -&gt;
+&nbsp;        val instalacion = instalacion()
+&nbsp;        val api = apiBitacora.value
+&nbsp;        val guardado = if (editar) api.editar(instalacion, registro.id, registro) else api.crear(instalacion, registro)
+&nbsp;        (lista.filterNot { it.id == guardado.id } + guardado).sortedByDescending { it.fechaMillis }
+&nbsp;    }
+&nbsp;
+&nbsp;    suspend fun eliminarRegistro(id: String) = bitacora.ejecutar { lista -&gt;
+&nbsp;        eliminarSiExiste { apiBitacora.value.eliminar(instalacion(), id) }
+&nbsp;        lista.filterNot { it.id == id }
+&nbsp;    }
+&nbsp;
+&nbsp;    suspend fun guardarCita(cita: Cita, editar: Boolean) = agenda.ejecutar { lista -&gt;
+&nbsp;        val instalacion = instalacion()
+&nbsp;        val api = apiAgenda.value
+&nbsp;        val guardada = if (editar) api.editar(instalacion, cita.id, cita) else api.crear(instalacion, cita)
+&nbsp;        (lista.filterNot { it.id == guardada.id } + guardada).sortedWith(compareBy({ it.fecha }, { it.hora }))
+&nbsp;    }
+&nbsp;
+&nbsp;    suspend fun cancelarCita(id: String) = agenda.ejecutar { lista -&gt;
+&nbsp;        val cancelada = apiAgenda.value.cancelar(instalacion(), id)
+&nbsp;        lista.map { if (it.id == id) cancelada else it }
+&nbsp;    }
+&nbsp;
+&nbsp;    suspend fun eliminarCita(id: String) = agenda.ejecutar { lista -&gt;
+&nbsp;        eliminarSiExiste { apiAgenda.value.eliminar(instalacion(), id) }
+&nbsp;        lista.filterNot { it.id == id }
+&nbsp;    }
+&nbsp;
+&nbsp;    private suspend fun eliminarSiExiste(eliminar: suspend () -&gt; Unit) {
+&nbsp;        try {
+&nbsp;            eliminar()
+&nbsp;        } catch (e: HttpException) {
+&nbsp;            if (e.code() != 404) throw e
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    suspend fun agregarMensaje(mensaje: MensajeChat) {
+&nbsp;        ds.edit { p -&gt; p[K.CHAT] = chatAJson((leerChat(p[K.CHAT]) + mensaje).takeLast(100)) }
+&nbsp;    }
+&nbsp;
+&nbsp;    suspend fun reiniciarChat() {
+&nbsp;        ds.edit { it.remove(K.CHAT) }
+&nbsp;    }
+&nbsp;
+&nbsp;    suspend fun cargarDatosPrueba(): String? = importar(DatosPrueba.registros(), DatosPrueba.citas())
+&nbsp;
+&nbsp;    val hayDatosLocales = datos.map { !it[K.REGISTROS].isNullOrBlank() || !it[K.CITAS].isNullOrBlank() }
+&nbsp;
+&nbsp;    suspend fun importarDatosLocales(): String? {
+&nbsp;        val preferencias = ds.data.first()
+&nbsp;        val registros = leerRegistros(preferencias[K.REGISTROS])
+&nbsp;        val citas = leerCitas(preferencias[K.CITAS])
+&nbsp;        val error = importar(registros, citas)
+&nbsp;        if (error == null) {
+&nbsp;            ds.edit { it.remove(K.REGISTROS); it.remove(K.CITAS) }
+&nbsp;        }
+&nbsp;        return error
+&nbsp;    }
+&nbsp;
+&nbsp;    private suspend fun importar(registros: List&lt;RegistroEmocional&gt;, citas: List&lt;Cita&gt;): String? = coroutineScope {
+&nbsp;        val resultadoBitacora = async {
+&nbsp;            if (registros.isEmpty()) return@async null
+&nbsp;            bitacora.ejecutar {
+&nbsp;                val id = instalacion()
+&nbsp;                registros.chunked(100).forEach { apiBitacora.value.importar(id, Importacion(it)) }
+&nbsp;                apiBitacora.value.listar(id)
+&nbsp;            }
+&nbsp;        }
+&nbsp;        val resultadoAgenda = async {
+&nbsp;            if (citas.isEmpty()) return@async null
+&nbsp;            agenda.ejecutar {
+&nbsp;                val id = instalacion()
+&nbsp;                citas.chunked(100).forEach { apiAgenda.value.importar(id, Importacion(it)) }
+&nbsp;                apiAgenda.value.listar(id)
+&nbsp;            }
+&nbsp;        }
+&nbsp;        listOfNotNull(resultadoBitacora.await(), resultadoAgenda.await()).takeIf { it.isNotEmpty() }
+&nbsp;            ?.joinToString(&quot; &quot;)
+&nbsp;    }
+&nbsp;
+&nbsp;    suspend fun borrarDatos(): String? {
+&nbsp;        val error = coroutineScope {
+&nbsp;            val errorBitacora = async { bitacora.ejecutar { apiBitacora.value.limpiar(instalacion()); emptyList() } }
+&nbsp;            val errorAgenda = async { agenda.ejecutar { apiAgenda.value.limpiar(instalacion()); emptyList() } }
+&nbsp;            listOfNotNull(errorBitacora.await(), errorAgenda.await()).takeIf { it.isNotEmpty() }?.joinToString(&quot; &quot;)
+&nbsp;        }
+&nbsp;        if (error == null) ds.edit { it.remove(K.REGISTROS); it.remove(K.CITAS); it.remove(K.CHAT) }
+&nbsp;        return error
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-12-01 14:50</div>
+</div>
+</body>
+</html>

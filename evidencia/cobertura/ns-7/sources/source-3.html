@@ -1,0 +1,307 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>app Coverage Report > AgendarFormUiState</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope: app<span class="separator">|</span>    <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">cl.duoc.vitairosm.viewmodel</a>
+</div>
+
+<h1>Coverage Summary for Class: AgendarFormUiState (cl.duoc.vitairosm.viewmodel)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+<th class="coverageStat 
+">
+  Instruction, %
+</th>
+</tr>
+<tr>
+  <td class="name">AgendarFormUiState</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+    <td class="coverageStat"/>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (13/13)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (102/102)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package cl.duoc.vitairosm.viewmodel
+&nbsp;
+&nbsp;import androidx.lifecycle.ViewModel
+&nbsp;import androidx.lifecycle.viewModelScope
+&nbsp;import cl.duoc.vitairosm.data.VitairosRepository
+&nbsp;import cl.duoc.vitairosm.domain.Disponibilidad
+&nbsp;import cl.duoc.vitairosm.model.Campo
+&nbsp;import cl.duoc.vitairosm.model.Cita
+&nbsp;import cl.duoc.vitairosm.model.EstadoCita
+&nbsp;import cl.duoc.vitairosm.model.Slot
+&nbsp;import cl.duoc.vitairosm.validacion.Validadores
+&nbsp;import kotlinx.coroutines.flow.MutableSharedFlow
+&nbsp;import kotlinx.coroutines.flow.MutableStateFlow
+&nbsp;import kotlinx.coroutines.flow.SharedFlow
+&nbsp;import kotlinx.coroutines.flow.SharingStarted
+&nbsp;import kotlinx.coroutines.flow.StateFlow
+&nbsp;import kotlinx.coroutines.flow.asSharedFlow
+&nbsp;import kotlinx.coroutines.flow.asStateFlow
+&nbsp;import kotlinx.coroutines.flow.combine
+&nbsp;import kotlinx.coroutines.flow.stateIn
+&nbsp;import kotlinx.coroutines.flow.update
+&nbsp;import kotlinx.coroutines.launch
+&nbsp;import java.util.UUID
+&nbsp;
+&nbsp;data class AgendarFormUiState(
+<b class="fc">&nbsp;    val id: String = UUID.randomUUID().toString(),</b>
+<b class="fc">&nbsp;    val original: Cita? = null,</b>
+<b class="fc">&nbsp;    val profesionalId: Int? = null,</b>
+<b class="fc">&nbsp;    val errorProfesional: String? = null,</b>
+<b class="fc">&nbsp;    val fecha: String? = null,</b>
+<b class="fc">&nbsp;    val errorFecha: String? = null,</b>
+<b class="fc">&nbsp;    val hora: String? = null,</b>
+<b class="fc">&nbsp;    val errorHora: String? = null,</b>
+<b class="fc">&nbsp;    val motivo: Campo = Campo(),</b>
+<b class="fc">&nbsp;    val recordatorio: Boolean = false,</b>
+<b class="fc">&nbsp;    val avisoPermiso: String? = null,</b>
+<b class="fc">&nbsp;    val guardando: Boolean = false,</b>
+<b class="fc">&nbsp;    val errorServidor: String? = null</b>
+&nbsp;)
+&nbsp;
+&nbsp;data class AgendaUiState(
+&nbsp;    val form: AgendarFormUiState = AgendarFormUiState(),
+&nbsp;    val citas: List&lt;Cita&gt; = emptyList(),
+&nbsp;    val slots: List&lt;Slot&gt; = emptyList(),
+&nbsp;    val fechas: List&lt;String&gt; = emptyList(),
+&nbsp;    val cargando: Boolean = false,
+&nbsp;    val errorServidor: String? = null
+&nbsp;)
+&nbsp;
+&nbsp;class AgendaViewModel(
+&nbsp;    private val repo: VitairosRepository,
+&nbsp;    private val notificarConfirmacion: (Cita) -&gt; Unit
+&nbsp;) : ViewModel() {
+&nbsp;
+&nbsp;    private val _form = MutableStateFlow(AgendarFormUiState())
+&nbsp;
+&nbsp;    private val _mensajes = MutableSharedFlow&lt;String&gt;(extraBufferCapacity = 4)
+&nbsp;    val mensajes: SharedFlow&lt;String&gt; = _mensajes.asSharedFlow()
+&nbsp;
+&nbsp;    val estado: StateFlow&lt;AgendaUiState&gt; =
+&nbsp;        combine(_form, repo.estadoAgenda) { form, remoto -&gt;
+&nbsp;            val citas = remoto.datos
+&nbsp;            val otras = citas.filterNot { it.id == form.original?.id }
+&nbsp;            AgendaUiState(
+&nbsp;                form = form,
+&nbsp;                citas = citas,
+&nbsp;                slots = Disponibilidad.slots(form.profesionalId, form.fecha, otras, citaEditada = form.original),
+&nbsp;                fechas = (Disponibilidad.fechas() + listOfNotNull(form.original?.fecha)).distinct().sorted(),
+&nbsp;                cargando = remoto.cargando,
+&nbsp;                errorServidor = remoto.error
+&nbsp;            )
+&nbsp;        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), AgendaUiState())
+&nbsp;
+&nbsp;    fun recargar() {
+&nbsp;        viewModelScope.launch { repo.recargarAgenda() }
+&nbsp;    }
+&nbsp;
+&nbsp;    fun onProfesional(id: Int) {
+&nbsp;        _form.update { it.copy(profesionalId = id, errorProfesional = null, hora = null, errorHora = null) }
+&nbsp;    }
+&nbsp;
+&nbsp;    fun onFecha(fecha: String) {
+&nbsp;        _form.update { it.copy(fecha = fecha, errorFecha = null, hora = null, errorHora = null) }
+&nbsp;    }
+&nbsp;
+&nbsp;    fun onHora(hora: String) {
+&nbsp;        _form.update { it.copy(hora = hora, errorHora = null) }
+&nbsp;    }
+&nbsp;
+&nbsp;    fun onMotivoChange(valor: String) {
+&nbsp;        _form.update { it.copy(motivo = it.motivo.escribir(valor, Validadores::motivo)) }
+&nbsp;    }
+&nbsp;
+&nbsp;    fun onMotivoBlur() {
+&nbsp;        _form.update { it.copy(motivo = it.motivo.revisar(Validadores::motivo)) }
+&nbsp;    }
+&nbsp;
+&nbsp;    fun onRecordatorio(activado: Boolean) {
+&nbsp;        _form.update { it.copy(recordatorio = activado, avisoPermiso = null) }
+&nbsp;    }
+&nbsp;
+&nbsp;    fun onPermisoDenegado() {
+&nbsp;        _form.update {
+&nbsp;            it.copy(recordatorio = false, avisoPermiso = &quot;Sin permiso de notificaciones no se enviará el recordatorio&quot;)
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    fun confirmarCita(onCreada: () -&gt; Unit) {
+&nbsp;        val s = _form.value
+&nbsp;        if (s.guardando) return
+&nbsp;        val citas = estado.value.citas.filterNot { it.id == s.original?.id }
+&nbsp;        val motivo = s.motivo.revisar(Validadores::motivo)
+&nbsp;        val errorProfesional = Validadores.seleccion(s.profesionalId?.toString(), &quot;Elige un profesional&quot;)
+&nbsp;        val errorFecha = Validadores.seleccion(s.fecha, &quot;Elige una fecha&quot;)
+&nbsp;        var errorHora = Validadores.seleccion(s.hora, &quot;Elige un horario&quot;)
+&nbsp;
+&nbsp;        if (errorHora == null &amp;&amp; s.profesionalId != null) {
+&nbsp;            val disponible = Disponibilidad.slots(s.profesionalId, s.fecha, citas, citaEditada = s.original)
+&nbsp;                .firstOrNull { it.hora == s.hora }?.disponible == true
+&nbsp;            val choque = citas.any { it.estado != EstadoCita.CANCELADA &amp;&amp; it.fecha == s.fecha &amp;&amp; it.hora == s.hora }
+&nbsp;            errorHora = when {
+&nbsp;                !disponible -&gt; &quot;Ese horario ya no está disponible&quot;
+&nbsp;                choque -&gt; &quot;Ya tienes una cita en ese horario&quot;
+&nbsp;                else -&gt; null
+&nbsp;            }
+&nbsp;        }
+&nbsp;
+&nbsp;        _form.update {
+&nbsp;            it.copy(motivo = motivo, errorProfesional = errorProfesional, errorFecha = errorFecha, errorHora = errorHora)
+&nbsp;        }
+&nbsp;        if (listOf(motivo.error, errorProfesional, errorFecha, errorHora).any { it != null }) return
+&nbsp;
+&nbsp;        val profesionalId = s.profesionalId ?: return
+&nbsp;        val fecha = s.fecha ?: return
+&nbsp;        val hora = s.hora ?: return
+&nbsp;        _form.update { it.copy(guardando = true, errorServidor = null) }
+&nbsp;        viewModelScope.launch {
+&nbsp;            val cita = Cita(
+&nbsp;                id = s.id,
+&nbsp;                profesionalId = profesionalId,
+&nbsp;                fecha = fecha,
+&nbsp;                hora = hora,
+&nbsp;                motivo = motivo.valor.trim(),
+&nbsp;                estado = s.original?.estado ?: EstadoCita.CONFIRMADA,
+&nbsp;                creadaMillis = s.original?.creadaMillis ?: System.currentTimeMillis(),
+&nbsp;                recordatorio = s.recordatorio
+&nbsp;            )
+&nbsp;            val error = repo.guardarCita(cita, editar = s.original != null)
+&nbsp;            if (error != null) {
+&nbsp;                _form.update { it.copy(guardando = false, errorServidor = error) }
+&nbsp;                return@launch
+&nbsp;            }
+&nbsp;            _form.value = AgendarFormUiState()
+&nbsp;            if (s.original == null &amp;&amp; cita.recordatorio) notificarConfirmacion(cita)
+&nbsp;            onCreada()
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    fun cancelar(id: String) {
+&nbsp;        viewModelScope.launch {
+&nbsp;            if (repo.cancelarCita(id) == null) _mensajes.tryEmit(&quot;Cita cancelada&quot;)
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    fun eliminar(id: String) {
+&nbsp;        viewModelScope.launch {
+&nbsp;            if (repo.eliminarCita(id) == null) _mensajes.tryEmit(&quot;Cita eliminada&quot;)
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    fun editar(cita: Cita) {
+&nbsp;        _form.value = AgendarFormUiState(
+&nbsp;            id = cita.id,
+&nbsp;            original = cita,
+&nbsp;            profesionalId = cita.profesionalId,
+&nbsp;            fecha = cita.fecha,
+&nbsp;            hora = cita.hora,
+&nbsp;            motivo = Campo(cita.motivo, valido = true),
+&nbsp;            recordatorio = cita.recordatorio
+&nbsp;        )
+&nbsp;    }
+&nbsp;
+&nbsp;    fun limpiarFormulario() {
+&nbsp;        _form.value = AgendarFormUiState()
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-12-01 14:50</div>
+</div>
+</body>
+</html>

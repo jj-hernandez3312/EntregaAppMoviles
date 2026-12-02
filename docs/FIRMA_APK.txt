@@ -1,0 +1,28 @@
+VITAIROS-M 1.1 | Verificación del APK release
+package: name='cl.duoc.vitairosm' versionCode='2' versionName='1.1' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'
+APK: VITAIROS-M-1.1.apk
+Almacén de firma: vitairos-academico.jks
+Alias: vitairos-academico
+SHA-256 del archivo APK: 9703033EF02A07D0B3F863F1CCCA29516F2C0515CE12B882C2EBD1834A4A0514
+SHA-256 del certificado público de la JKS: A715BDCAD77E39DBE9823EE5B78687E71D88EDC6453286DA8E7E6AC0C9850CEC
+La huella del certificado coincide con la del APK.
+Alineación verificada con zipalign -c -P 16 4.
+
+Salida de apksigner verify --verbose --print-certs
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=VITAIROS-M Academico, O=Proyecto DSY1105, C=CL
+Signer #1 certificate SHA-256 digest: a715bdcad77e39dbe9823ee5b78687e71d88edc6453286da8e7e6ac0c9850cec
+Signer #1 certificate SHA-1 digest: 8b8b174a90ebabd20ddda47ca19aab1f77660ca1
+Signer #1 certificate MD5 digest: 97140476bc53d46f12662fda287f56cb
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 3072
+Signer #1 public key SHA-256 digest: 00ce720ee3fd9802c2f0c94477bca2c57570aae2e0dabff265aa0351103ca2ba
+Signer #1 public key SHA-1 digest: ce7b06f3d9beeb05741770065fff22ed42c29933
+Signer #1 public key MD5 digest: d5e423e59bd5dab2383e4f5869c130f5

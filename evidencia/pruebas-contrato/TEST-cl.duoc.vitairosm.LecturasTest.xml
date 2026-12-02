@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cl.duoc.vitairosm.LecturasTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-01T17:51:26.753Z" hostname="ANTAURI" time="2.893">
+  <properties/>
+  <testcase name="contratoPublicoDeOpenLibrary" classname="cl.duoc.vitairosm.LecturasTest" time="2.893"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

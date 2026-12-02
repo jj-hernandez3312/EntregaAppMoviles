@@ -1,0 +1,245 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>app Coverage Report > InicioViewModel</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope: app<span class="separator">|</span>    <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">cl.duoc.vitairosm.viewmodel</a>
+</div>
+
+<h1>Coverage Summary for Class: InicioViewModel (cl.duoc.vitairosm.viewmodel)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+<th class="coverageStat 
+">
+  Instruction, %
+</th>
+</tr>
+<tr>
+  <td class="name">InicioViewModel</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (2/2)
+  </span>
+</td>
+    <td class="coverageStat"/>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (4/4)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (47/47)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">InicioViewModel$estado$1</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    85%
+  </span>
+  <span class="absValue">
+    (17/20)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (25/25)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    97,8%
+  </span>
+  <span class="absValue">
+    (136/139)
+  </span>
+</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (3/3)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    85%
+  </span>
+  <span class="absValue">
+    (17/20)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (29/29)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    98,4%
+  </span>
+  <span class="absValue">
+    (183/186)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package cl.duoc.vitairosm.viewmodel
+&nbsp;
+&nbsp;import androidx.lifecycle.ViewModel
+&nbsp;import androidx.lifecycle.viewModelScope
+&nbsp;import cl.duoc.vitairosm.data.VitairosRepository
+&nbsp;import cl.duoc.vitairosm.model.Cita
+&nbsp;import cl.duoc.vitairosm.model.EstadoCita
+&nbsp;import cl.duoc.vitairosm.util.Formato
+&nbsp;import kotlinx.coroutines.flow.SharingStarted
+&nbsp;import kotlinx.coroutines.flow.StateFlow
+&nbsp;import kotlinx.coroutines.flow.combine
+&nbsp;import kotlinx.coroutines.flow.stateIn
+&nbsp;import java.time.LocalDate
+&nbsp;
+&nbsp;enum class ProximoPaso { REGISTRAR, CITA_PROXIMA, EXPLORAR }
+&nbsp;
+&nbsp;data class InicioUiState(
+&nbsp;    val nombre: String = &quot;&quot;,
+&nbsp;    val totalRegistros: Int = 0,
+&nbsp;    val registroHoy: Boolean = false,
+&nbsp;    val racha: Int = 0,
+&nbsp;    val promedio7d: Float? = null,
+&nbsp;    val ultimos7: List&lt;Float?&gt; = List(7) { null },
+&nbsp;    val proximaCita: Cita? = null,
+&nbsp;    val proximoPaso: ProximoPaso = ProximoPaso.REGISTRAR
+&nbsp;)
+&nbsp;
+<b class="fc">&nbsp;class InicioViewModel(private val repo: VitairosRepository) : ViewModel() {</b>
+&nbsp;
+<b class="fc">&nbsp;    val estado: StateFlow&lt;InicioUiState&gt; =</b>
+<b class="fc">&nbsp;        combine(repo.usuario, repo.registros, repo.citas) { usuario, registros, citas -&gt;</b>
+<b class="fc">&nbsp;            val hoy = LocalDate.now()</b>
+<b class="fc">&nbsp;            val porDia = registros.groupBy { Formato.aFecha(it.fechaMillis) }</b>
+<b class="fc">&nbsp;            val registroHoy = porDia.containsKey(hoy)</b>
+&nbsp;
+<b class="fc">&nbsp;            var racha = 0</b>
+<b class="fc">&nbsp;            var dia = if (registroHoy) hoy else hoy.minusDays(1)</b>
+<b class="fc">&nbsp;            while (porDia.containsKey(dia)) {</b>
+<b class="fc">&nbsp;                racha++</b>
+<b class="fc">&nbsp;                dia = dia.minusDays(1)</b>
+&nbsp;            }
+&nbsp;
+<b class="fc">&nbsp;            val ultimos7 = (6 downTo 0).map { n -&gt;</b>
+<b class="fc">&nbsp;                porDia[hoy.minusDays(n.toLong())]?.map { it.animo }?.average()?.toFloat()</b>
+&nbsp;            }
+<b class="fc">&nbsp;            val validos = ultimos7.filterNotNull()</b>
+<b class="fc">&nbsp;            val proxima = citas.firstOrNull {</b>
+<b class="pc">&nbsp;                it.estado != EstadoCita.CANCELADA &amp;&amp; it.fecha &gt;= hoy.toString()</b>
+&nbsp;            }
+&nbsp;
+<b class="fc">&nbsp;            InicioUiState(</b>
+<b class="pc">&nbsp;                nombre = usuario?.nombre.orEmpty(),</b>
+<b class="fc">&nbsp;                totalRegistros = registros.size,</b>
+<b class="fc">&nbsp;                registroHoy = registroHoy,</b>
+<b class="fc">&nbsp;                racha = racha,</b>
+<b class="fc">&nbsp;                promedio7d = if (validos.isEmpty()) null else validos.average().toFloat(),</b>
+<b class="fc">&nbsp;                ultimos7 = ultimos7,</b>
+<b class="fc">&nbsp;                proximaCita = proxima,</b>
+<b class="fc">&nbsp;                proximoPaso = when {</b>
+<b class="fc">&nbsp;                    !registroHoy -&gt; ProximoPaso.REGISTRAR</b>
+<b class="fc">&nbsp;                    proxima != null -&gt; ProximoPaso.CITA_PROXIMA</b>
+<b class="fc">&nbsp;                    else -&gt; ProximoPaso.EXPLORAR</b>
+&nbsp;                }
+&nbsp;            )
+<b class="fc">&nbsp;        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), InicioUiState())</b>
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-12-01 14:50</div>
+</div>
+</body>
+</html>

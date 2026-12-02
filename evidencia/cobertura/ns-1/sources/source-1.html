@@ -1,0 +1,160 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>app Coverage Report > DatosPrueba</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope: app<span class="separator">|</span>    <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">cl.duoc.vitairosm.data</a>
+</div>
+
+<h1>Coverage Summary for Class: DatosPrueba (cl.duoc.vitairosm.data)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+<th class="coverageStat 
+">
+  Instruction, %
+</th>
+</tr>
+<tr>
+  <td class="name">DatosPrueba</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    80%
+  </span>
+  <span class="absValue">
+    (4/5)
+  </span>
+</td>
+    <td class="coverageStat"/>
+<td class="coverageStat">
+  <span class="percent">
+    95,5%
+  </span>
+  <span class="absValue">
+    (21/22)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    97,1%
+  </span>
+  <span class="absValue">
+    (198/204)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package cl.duoc.vitairosm.data
+&nbsp;
+&nbsp;import cl.duoc.vitairosm.model.Cita
+&nbsp;import cl.duoc.vitairosm.model.EstadoCita
+&nbsp;import cl.duoc.vitairosm.model.RegistroEmocional
+&nbsp;import java.time.LocalDate
+&nbsp;
+&nbsp;object DatosPrueba {
+&nbsp;    private const val DIA = 86_400_000L
+&nbsp;    private const val PREFIJO = &quot;demo-&quot;
+&nbsp;
+<b class="nc">&nbsp;    fun esDePrueba(id: String) = id.startsWith(PREFIJO)</b>
+&nbsp;
+<b class="fc">&nbsp;    fun registros(ahora: Long = System.currentTimeMillis()): List&lt;RegistroEmocional&gt; = listOf(</b>
+<b class="fc">&nbsp;        Triple(1, 4, &quot;Sueño&quot; to &quot;Dormí 7 horas y desperté con energía.&quot;),</b>
+<b class="fc">&nbsp;        Triple(2, 3, &quot;Estrés&quot; to &quot;Semana de entregas, sentí presión pero la manejé con pausas.&quot;),</b>
+<b class="fc">&nbsp;        Triple(3, 2, &quot;Ánimo&quot; to &quot;Día pesado, me costó concentrarme.&quot;),</b>
+<b class="fc">&nbsp;        Triple(5, 4, &quot;Relaciones&quot; to &quot;Conversé con un amigo y me sentí acompañado.&quot;),</b>
+<b class="fc">&nbsp;        Triple(6, 3, &quot;Energía&quot; to &quot;Energía media, caminé 20 minutos.&quot;),</b>
+<b class="fc">&nbsp;        Triple(7, 5, &quot;Ánimo&quot; to &quot;Buen día: terminé un trabajo pendiente.&quot;),</b>
+<b class="fc">&nbsp;        Triple(8, 2, &quot;Sueño&quot; to &quot;Dormí poco por estudiar hasta tarde.&quot;)</b>
+<b class="fc">&nbsp;    ).mapIndexed { i, (dias, animo, par) -&gt;</b>
+<b class="fc">&nbsp;        RegistroEmocional(</b>
+<b class="fc">&nbsp;            id = &quot;${PREFIJO}r${i + 1}&quot;,</b>
+<b class="fc">&nbsp;            animo = animo,</b>
+<b class="fc">&nbsp;            dominio = par.first,</b>
+<b class="fc">&nbsp;            nota = par.second,</b>
+<b class="fc">&nbsp;            fechaMillis = ahora - dias * DIA - i * 2_220_000L</b>
+<b class="fc">&nbsp;        )</b>
+&nbsp;    }
+&nbsp;
+<b class="fc">&nbsp;    fun citas(ahora: Long = System.currentTimeMillis()): List&lt;Cita&gt; {</b>
+<b class="fc">&nbsp;        val hoy = LocalDate.now()</b>
+<b class="fc">&nbsp;        return listOf(</b>
+<b class="fc">&nbsp;            Cita(&quot;${PREFIJO}c1&quot;, 1, hoy.plusDays(2).toString(), &quot;10:30&quot;, &quot;Seguimiento de estrés académico&quot;, EstadoCita.CONFIRMADA, ahora - 3_600_000L, true),</b>
+<b class="fc">&nbsp;            Cita(&quot;${PREFIJO}c2&quot;, 4, hoy.minusDays(5).toString(), &quot;16:00&quot;, &quot;Consulta sobre hábitos de sueño&quot;, EstadoCita.CANCELADA, ahora - 6 * DIA, false)</b>
+&nbsp;        )
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-12-01 14:50</div>
+</div>
+</body>
+</html>

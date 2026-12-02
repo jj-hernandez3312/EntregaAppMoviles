@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cl.duoc.vitairosm.FlujosViewModelTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-01T17:50:53.201Z" hostname="ANTAURI" time="1.273">
+  <properties/>
+  <testcase name="guardaPreferenciasYCargaOBorraLosEjemplos" classname="cl.duoc.vitairosm.FlujosViewModelTest" time="0.834"/>
+  <testcase name="inicioCalculaLaRachaYProximoPasoConDatosSincronizados" classname="cl.duoc.vitairosm.FlujosViewModelTest" time="0.145"/>
+  <testcase name="orientacionRespondeYReiniciaSuHistorial" classname="cl.duoc.vitairosm.FlujosViewModelTest" time="0.071"/>
+  <testcase name="agendaRechazaChoquesYPermiteReprogramarCancelarYEliminar" classname="cl.duoc.vitairosm.FlujosViewModelTest" time="0.092"/>
+  <testcase name="bitacoraValidaConservaCambiosAlFallarYPermiteEditarYBorrar" classname="cl.duoc.vitairosm.FlujosViewModelTest" time="0.068"/>
+  <testcase name="validaCreaPerfilYCompruebaLasCredenciales" classname="cl.duoc.vitairosm.FlujosViewModelTest" time="0.063"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

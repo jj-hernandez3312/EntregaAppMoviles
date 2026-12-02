@@ -1,0 +1,234 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>app Coverage Report > Validadores</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope: app<span class="separator">|</span>    <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">cl.duoc.vitairosm.validacion</a>
+</div>
+
+<h1>Coverage Summary for Class: Validadores (cl.duoc.vitairosm.validacion)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+<th class="coverageStat 
+">
+  Instruction, %
+</th>
+</tr>
+<tr>
+  <td class="name">Validadores</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (15/15)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (70/70)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (57/57)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (290/290)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package cl.duoc.vitairosm.validacion
+&nbsp;
+&nbsp;object Validadores {
+&nbsp;    const val NOTA_MAX = 300
+&nbsp;    const val MOTIVO_MAX = 120
+&nbsp;    const val MENSAJE_MAX = 200
+&nbsp;    const val EDAD_MIN = 18
+&nbsp;    const val EDAD_MAX = 99
+&nbsp;
+<b class="fc">&nbsp;    private val CORREO = Regex(&quot;^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$&quot;)</b>
+<b class="fc">&nbsp;    private val HORA = Regex(&quot;^([01]\\d|2[0-3]):[0-5]\\d$&quot;)</b>
+&nbsp;
+&nbsp;    fun nombre(v: String): String? {
+<b class="fc">&nbsp;        val t = v.trim()</b>
+<b class="fc">&nbsp;        return when {</b>
+<b class="fc">&nbsp;            t.isEmpty() -&gt; &quot;El nombre es obligatorio&quot;</b>
+<b class="fc">&nbsp;            t.length &lt; 3 -&gt; &quot;Debe tener al menos 3 caracteres&quot;</b>
+<b class="fc">&nbsp;            t.length &gt; 40 -&gt; &quot;Máximo 40 caracteres&quot;</b>
+<b class="fc">&nbsp;            !t.all { it.isLetter() || it == &#39; &#39; } -&gt; &quot;Solo letras y espacios&quot;</b>
+<b class="fc">&nbsp;            else -&gt; null</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    fun correo(v: String): String? {
+<b class="fc">&nbsp;        val t = v.trim()</b>
+<b class="fc">&nbsp;        return when {</b>
+<b class="fc">&nbsp;            t.isEmpty() -&gt; &quot;El correo es obligatorio&quot;</b>
+<b class="fc">&nbsp;            !CORREO.matches(t) -&gt; &quot;Formato de correo no válido&quot;</b>
+<b class="fc">&nbsp;            else -&gt; null</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    fun edad(v: String): String? {
+<b class="fc">&nbsp;        val n = v.toIntOrNull()</b>
+<b class="fc">&nbsp;        return when {</b>
+<b class="fc">&nbsp;            v.isBlank() -&gt; &quot;La edad es obligatoria&quot;</b>
+<b class="fc">&nbsp;            n == null -&gt; &quot;Ingresa solo números&quot;</b>
+<b class="fc">&nbsp;            n &lt; EDAD_MIN -&gt; &quot;Debes ser mayor de $EDAD_MIN años&quot;</b>
+<b class="fc">&nbsp;            n &gt; EDAD_MAX -&gt; &quot;Ingresa una edad válida&quot;</b>
+<b class="fc">&nbsp;            else -&gt; null</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+<b class="fc">&nbsp;    fun clave(v: String): String? = when {</b>
+<b class="fc">&nbsp;        v.isEmpty() -&gt; &quot;La contraseña es obligatoria&quot;</b>
+<b class="fc">&nbsp;        v.length &lt; 8 -&gt; &quot;Mínimo 8 caracteres&quot;</b>
+<b class="fc">&nbsp;        v.none { it.isLetter() } -&gt; &quot;Incluye al menos una letra&quot;</b>
+<b class="fc">&nbsp;        v.none { it.isDigit() } -&gt; &quot;Incluye al menos un número&quot;</b>
+<b class="fc">&nbsp;        else -&gt; null</b>
+&nbsp;    }
+&nbsp;
+<b class="fc">&nbsp;    fun claveLogin(v: String): String? = if (v.isEmpty()) &quot;Ingresa tu contraseña&quot; else null</b>
+&nbsp;
+<b class="fc">&nbsp;    fun confirmarClave(clave: String, confirmacion: String): String? = when {</b>
+<b class="fc">&nbsp;        confirmacion.isEmpty() -&gt; &quot;Repite la contraseña&quot;</b>
+<b class="fc">&nbsp;        confirmacion != clave -&gt; &quot;Las contraseñas no coinciden&quot;</b>
+<b class="fc">&nbsp;        else -&gt; null</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    fun terminos(aceptado: Boolean): String? =
+<b class="fc">&nbsp;        if (aceptado) null else &quot;Debes aceptar para continuar&quot;</b>
+&nbsp;
+&nbsp;    fun animo(v: Int?): String? =
+<b class="fc">&nbsp;        if (v == null || v !in 1..5) &quot;Selecciona cómo te sientes&quot; else null</b>
+&nbsp;
+&nbsp;    fun dominio(v: String): String? =
+<b class="fc">&nbsp;        if (v.isBlank()) &quot;Elige un área de seguimiento&quot; else null</b>
+&nbsp;
+&nbsp;    fun nota(v: String): String? {
+<b class="fc">&nbsp;        val t = v.trim()</b>
+<b class="fc">&nbsp;        return when {</b>
+<b class="fc">&nbsp;            t.isEmpty() -&gt; &quot;Escribe una breve nota&quot;</b>
+<b class="fc">&nbsp;            t.length &lt; 5 -&gt; &quot;Escribe al menos 5 caracteres&quot;</b>
+<b class="fc">&nbsp;            t.length &gt; NOTA_MAX -&gt; &quot;Máximo $NOTA_MAX caracteres&quot;</b>
+<b class="fc">&nbsp;            else -&gt; null</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    fun motivo(v: String): String? {
+<b class="fc">&nbsp;        val t = v.trim()</b>
+<b class="fc">&nbsp;        return when {</b>
+<b class="fc">&nbsp;            t.isEmpty() -&gt; &quot;Indica el motivo de la cita&quot;</b>
+<b class="fc">&nbsp;            t.length &lt; 5 -&gt; &quot;Describe un poco más el motivo&quot;</b>
+<b class="fc">&nbsp;            t.length &gt; MOTIVO_MAX -&gt; &quot;Máximo $MOTIVO_MAX caracteres&quot;</b>
+<b class="fc">&nbsp;            else -&gt; null</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    fun mensaje(v: String): String? {
+<b class="fc">&nbsp;        val t = v.trim()</b>
+<b class="fc">&nbsp;        return when {</b>
+<b class="fc">&nbsp;            t.isEmpty() -&gt; &quot;Escribe un mensaje&quot;</b>
+<b class="fc">&nbsp;            t.length &gt; MENSAJE_MAX -&gt; &quot;Máximo $MENSAJE_MAX caracteres&quot;</b>
+<b class="fc">&nbsp;            else -&gt; null</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+<b class="fc">&nbsp;    fun hora(v: String): String? = when {</b>
+<b class="fc">&nbsp;        v.isBlank() -&gt; &quot;Ingresa una hora&quot;</b>
+<b class="fc">&nbsp;        !HORA.matches(v) -&gt; &quot;Usa el formato HH:MM (24 horas)&quot;</b>
+<b class="fc">&nbsp;        else -&gt; null</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    fun seleccion(v: String?, mensaje: String): String? =
+<b class="fc">&nbsp;        if (v.isNullOrBlank()) mensaje else null</b>
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-12-01 14:50</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,318 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>app Coverage Report > OrientacionViewModel</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope: app<span class="separator">|</span>    <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">cl.duoc.vitairosm.viewmodel</a>
+</div>
+
+<h1>Coverage Summary for Class: OrientacionViewModel (cl.duoc.vitairosm.viewmodel)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+<th class="coverageStat 
+">
+  Instruction, %
+</th>
+</tr>
+<tr>
+  <td class="name">OrientacionViewModel</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (8/8)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (6/6)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (20/20)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (191/191)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">OrientacionViewModel$1</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    50%
+  </span>
+  <span class="absValue">
+    (1/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (27/27)
+  </span>
+</td>
+  </tr>
+  <tr>
+    <td class="name">OrientacionViewModel$enviar$2</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+    <td class="coverageStat"/>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (6/6)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (90/90)
+  </span>
+</td>
+  </tr>
+  <tr>
+    <td class="name">OrientacionViewModel$reiniciar$1</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+    <td class="coverageStat"/>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (2/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (24/24)
+  </span>
+</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (11/11)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    87,5%
+  </span>
+  <span class="absValue">
+    (7/8)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (29/29)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (332/332)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package cl.duoc.vitairosm.viewmodel
+&nbsp;
+&nbsp;import androidx.lifecycle.ViewModel
+&nbsp;import androidx.lifecycle.viewModelScope
+&nbsp;import cl.duoc.vitairosm.data.VitairosRepository
+&nbsp;import cl.duoc.vitairosm.domain.MotorOrientacion
+&nbsp;import cl.duoc.vitairosm.model.Campo
+&nbsp;import cl.duoc.vitairosm.model.MensajeChat
+&nbsp;import cl.duoc.vitairosm.validacion.Validadores
+&nbsp;import kotlinx.coroutines.delay
+&nbsp;import kotlinx.coroutines.flow.MutableStateFlow
+&nbsp;import kotlinx.coroutines.flow.SharingStarted
+&nbsp;import kotlinx.coroutines.flow.StateFlow
+&nbsp;import kotlinx.coroutines.flow.asStateFlow
+&nbsp;import kotlinx.coroutines.flow.first
+&nbsp;import kotlinx.coroutines.flow.stateIn
+&nbsp;import kotlinx.coroutines.flow.update
+&nbsp;import kotlinx.coroutines.launch
+&nbsp;import java.util.UUID
+&nbsp;
+&nbsp;data class OrientacionUiState(
+&nbsp;    val entrada: Campo = Campo(),
+&nbsp;    val escribiendo: Boolean = false
+&nbsp;)
+&nbsp;
+<b class="fc">&nbsp;class OrientacionViewModel(private val repo: VitairosRepository) : ViewModel() {</b>
+&nbsp;
+<b class="fc">&nbsp;    private val _ui = MutableStateFlow(OrientacionUiState())</b>
+<b class="fc">&nbsp;    val ui: StateFlow&lt;OrientacionUiState&gt; = _ui.asStateFlow()</b>
+&nbsp;
+<b class="fc">&nbsp;    val mensajes: StateFlow&lt;List&lt;MensajeChat&gt;&gt; =</b>
+<b class="fc">&nbsp;        repo.chat.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())</b>
+&nbsp;
+<b class="fc">&nbsp;    init {</b>
+<b class="fc">&nbsp;        viewModelScope.launch {</b>
+<b class="pc">&nbsp;            if (repo.chat.first().isEmpty()) enviarBienvenida()</b>
+&nbsp;        }
+<b class="fc">&nbsp;    }</b>
+&nbsp;
+&nbsp;    private suspend fun enviarBienvenida() {
+<b class="fc">&nbsp;        val b = MotorOrientacion.bienvenida()</b>
+<b class="fc">&nbsp;        repo.agregarMensaje(nuevoMensaje(false, b.texto, b.accion))</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private fun nuevoMensaje(esUsuario: Boolean, texto: String, accion: cl.duoc.vitairosm.model.AccionSugerida) =
+<b class="fc">&nbsp;        MensajeChat(UUID.randomUUID().toString(), esUsuario, texto, System.currentTimeMillis(), accion)</b>
+&nbsp;
+&nbsp;    fun onEntradaChange(valor: String) {
+<b class="fc">&nbsp;        _ui.update { it.copy(entrada = it.entrada.escribir(valor, Validadores::mensaje)) }</b>
+&nbsp;    }
+&nbsp;
+<b class="fc">&nbsp;    fun enviar(textoRapido: String? = null) {</b>
+<b class="fc">&nbsp;        if (_ui.value.escribiendo) return</b>
+<b class="fc">&nbsp;        val texto = (textoRapido ?: _ui.value.entrada.valor).trim()</b>
+<b class="fc">&nbsp;        val error = Validadores.mensaje(texto)</b>
+<b class="fc">&nbsp;        if (error != null) {</b>
+<b class="fc">&nbsp;            _ui.update { it.copy(entrada = it.entrada.copy(error = error, valido = false)) }</b>
+&nbsp;            return
+&nbsp;        }
+<b class="fc">&nbsp;        viewModelScope.launch {</b>
+<b class="fc">&nbsp;            _ui.update { it.copy(entrada = Campo(), escribiendo = true) }</b>
+<b class="fc">&nbsp;            repo.agregarMensaje(nuevoMensaje(true, texto, cl.duoc.vitairosm.model.AccionSugerida.NINGUNA))</b>
+<b class="fc">&nbsp;            delay(1300)</b>
+<b class="fc">&nbsp;            val respuesta = MotorOrientacion.responder(texto)</b>
+<b class="fc">&nbsp;            repo.agregarMensaje(nuevoMensaje(false, respuesta.texto, respuesta.accion))</b>
+<b class="fc">&nbsp;            _ui.update { it.copy(escribiendo = false) }</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    fun reiniciar() {
+<b class="fc">&nbsp;        viewModelScope.launch {</b>
+<b class="fc">&nbsp;            repo.reiniciarChat()</b>
+<b class="fc">&nbsp;            enviarBienvenida()</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-12-01 14:50</div>
+</div>
+</body>
+</html>

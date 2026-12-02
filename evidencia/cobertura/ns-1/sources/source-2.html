@@ -1,0 +1,225 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>app Coverage Report > JsonKt</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope: app<span class="separator">|</span>    <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">cl.duoc.vitairosm.data</a>
+</div>
+
+<h1>Coverage Summary for Class: JsonKt (cl.duoc.vitairosm.data)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+<th class="coverageStat 
+">
+  Instruction, %
+</th>
+</tr>
+<tr>
+  <td class="name">JsonKt</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (16/16)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    78,6%
+  </span>
+  <span class="absValue">
+    (11/14)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (63/63)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    98,6%
+  </span>
+  <span class="absValue">
+    (428/434)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package cl.duoc.vitairosm.data
+&nbsp;
+&nbsp;import cl.duoc.vitairosm.model.AccionSugerida
+&nbsp;import cl.duoc.vitairosm.model.Cita
+&nbsp;import cl.duoc.vitairosm.model.EstadoCita
+&nbsp;import cl.duoc.vitairosm.model.MensajeChat
+&nbsp;import cl.duoc.vitairosm.model.RegistroEmocional
+&nbsp;import cl.duoc.vitairosm.model.Usuario
+&nbsp;import org.json.JSONArray
+&nbsp;import org.json.JSONObject
+&nbsp;
+&nbsp;private fun &lt;T&gt; List&lt;T&gt;.aArreglo(convertir: (T) -&gt; JSONObject): String {
+<b class="fc">&nbsp;    val arreglo = JSONArray()</b>
+<b class="fc">&nbsp;    forEach { arreglo.put(convertir(it)) }</b>
+<b class="fc">&nbsp;    return arreglo.toString()</b>
+&nbsp;}
+&nbsp;
+&nbsp;private fun &lt;T&gt; leerLista(texto: String?, convertir: (JSONObject) -&gt; T): List&lt;T&gt; {
+<b class="fc">&nbsp;    if (texto.isNullOrBlank()) return emptyList()</b>
+<b class="fc">&nbsp;    return runCatching {</b>
+<b class="fc">&nbsp;        val arreglo = JSONArray(texto)</b>
+<b class="fc">&nbsp;        (0 until arreglo.length()).map { convertir(arreglo.getJSONObject(it)) }</b>
+<b class="pc">&nbsp;    }.getOrDefault(emptyList())</b>
+&nbsp;}
+&nbsp;
+<b class="fc">&nbsp;internal fun usuarioAJson(u: Usuario): String = JSONObject()</b>
+<b class="fc">&nbsp;    .put(&quot;nombre&quot;, u.nombre)</b>
+<b class="fc">&nbsp;    .put(&quot;correo&quot;, u.correo)</b>
+<b class="fc">&nbsp;    .put(&quot;claveHash&quot;, u.claveHash)</b>
+<b class="fc">&nbsp;    .put(&quot;sal&quot;, u.sal)</b>
+<b class="fc">&nbsp;    .put(&quot;edad&quot;, u.edad)</b>
+<b class="fc">&nbsp;    .toString()</b>
+&nbsp;
+&nbsp;internal fun leerUsuario(texto: String?): Usuario? {
+<b class="fc">&nbsp;    if (texto.isNullOrBlank()) return null</b>
+<b class="fc">&nbsp;    return runCatching {</b>
+<b class="fc">&nbsp;        val o = JSONObject(texto)</b>
+<b class="fc">&nbsp;        Usuario(o.getString(&quot;nombre&quot;), o.getString(&quot;correo&quot;), o.getString(&quot;claveHash&quot;), o.getString(&quot;sal&quot;), o.getInt(&quot;edad&quot;))</b>
+<b class="pc">&nbsp;    }.getOrNull()</b>
+&nbsp;}
+&nbsp;
+<b class="fc">&nbsp;internal fun registrosAJson(lista: List&lt;RegistroEmocional&gt;): String = lista.aArreglo {</b>
+<b class="fc">&nbsp;    JSONObject()</b>
+<b class="fc">&nbsp;        .put(&quot;id&quot;, it.id)</b>
+<b class="fc">&nbsp;        .put(&quot;animo&quot;, it.animo)</b>
+<b class="fc">&nbsp;        .put(&quot;dominio&quot;, it.dominio)</b>
+<b class="fc">&nbsp;        .put(&quot;nota&quot;, it.nota)</b>
+<b class="fc">&nbsp;        .put(&quot;fechaMillis&quot;, it.fechaMillis)</b>
+&nbsp;}
+&nbsp;
+<b class="fc">&nbsp;internal fun leerRegistros(texto: String?): List&lt;RegistroEmocional&gt; = leerLista(texto) {</b>
+<b class="fc">&nbsp;    RegistroEmocional(it.getString(&quot;id&quot;), it.getInt(&quot;animo&quot;), it.getString(&quot;dominio&quot;), it.getString(&quot;nota&quot;), it.getLong(&quot;fechaMillis&quot;))</b>
+&nbsp;}
+&nbsp;
+<b class="fc">&nbsp;internal fun citasAJson(lista: List&lt;Cita&gt;): String = lista.aArreglo {</b>
+<b class="fc">&nbsp;    JSONObject()</b>
+<b class="fc">&nbsp;        .put(&quot;id&quot;, it.id)</b>
+<b class="fc">&nbsp;        .put(&quot;profesionalId&quot;, it.profesionalId)</b>
+<b class="fc">&nbsp;        .put(&quot;fecha&quot;, it.fecha)</b>
+<b class="fc">&nbsp;        .put(&quot;hora&quot;, it.hora)</b>
+<b class="fc">&nbsp;        .put(&quot;motivo&quot;, it.motivo)</b>
+<b class="fc">&nbsp;        .put(&quot;estado&quot;, it.estado.name)</b>
+<b class="fc">&nbsp;        .put(&quot;creadaMillis&quot;, it.creadaMillis)</b>
+<b class="fc">&nbsp;        .put(&quot;recordatorio&quot;, it.recordatorio)</b>
+&nbsp;}
+&nbsp;
+<b class="fc">&nbsp;internal fun leerCitas(texto: String?): List&lt;Cita&gt; = leerLista(texto) {</b>
+<b class="fc">&nbsp;    Cita(</b>
+<b class="fc">&nbsp;        it.getString(&quot;id&quot;),</b>
+<b class="fc">&nbsp;        it.getInt(&quot;profesionalId&quot;),</b>
+<b class="fc">&nbsp;        it.getString(&quot;fecha&quot;),</b>
+<b class="fc">&nbsp;        it.getString(&quot;hora&quot;),</b>
+<b class="fc">&nbsp;        it.getString(&quot;motivo&quot;),</b>
+<b class="fc">&nbsp;        EstadoCita.valueOf(it.getString(&quot;estado&quot;)),</b>
+<b class="fc">&nbsp;        it.getLong(&quot;creadaMillis&quot;),</b>
+<b class="fc">&nbsp;        it.optBoolean(&quot;recordatorio&quot;, false)</b>
+&nbsp;    )
+&nbsp;}
+&nbsp;
+<b class="fc">&nbsp;internal fun chatAJson(lista: List&lt;MensajeChat&gt;): String = lista.aArreglo {</b>
+<b class="fc">&nbsp;    JSONObject()</b>
+<b class="fc">&nbsp;        .put(&quot;id&quot;, it.id)</b>
+<b class="fc">&nbsp;        .put(&quot;esUsuario&quot;, it.esUsuario)</b>
+<b class="fc">&nbsp;        .put(&quot;texto&quot;, it.texto)</b>
+<b class="fc">&nbsp;        .put(&quot;fechaMillis&quot;, it.fechaMillis)</b>
+<b class="fc">&nbsp;        .put(&quot;accion&quot;, it.accion.name)</b>
+&nbsp;}
+&nbsp;
+<b class="fc">&nbsp;internal fun leerChat(texto: String?): List&lt;MensajeChat&gt; = leerLista(texto) {</b>
+<b class="fc">&nbsp;    MensajeChat(</b>
+<b class="fc">&nbsp;        it.getString(&quot;id&quot;),</b>
+<b class="fc">&nbsp;        it.getBoolean(&quot;esUsuario&quot;),</b>
+<b class="fc">&nbsp;        it.getString(&quot;texto&quot;),</b>
+<b class="fc">&nbsp;        it.getLong(&quot;fechaMillis&quot;),</b>
+<b class="pc">&nbsp;        runCatching { AccionSugerida.valueOf(it.optString(&quot;accion&quot;, &quot;NINGUNA&quot;)) }.getOrDefault(AccionSugerida.NINGUNA)</b>
+&nbsp;    )
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-12-01 14:50</div>
+</div>
+</body>
+</html>

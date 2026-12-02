@@ -1,0 +1,3183 @@
+<?xml version="1.0" ?>
+<report name="Kover Gradle Plugin XML report for :app">
+<package name="cl/duoc/vitairosm/validacion">
+<class name="cl/duoc/vitairosm/validacion/Validadores" sourcefilename="Validadores.kt">
+<method name="terminos" desc="(Z)Ljava/lang/String;">
+<counter type="INSTRUCTION" missed="0" covered="5"/>
+<counter type="BRANCH" missed="0" covered="2"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="nota" desc="(Ljava/lang/String;)Ljava/lang/String;">
+<counter type="INSTRUCTION" missed="0" covered="26"/>
+<counter type="BRANCH" missed="0" covered="6"/>
+<counter type="LINE" missed="0" covered="6"/>
+</method>
+<method name="edad" desc="(Ljava/lang/String;)Ljava/lang/String;">
+<counter type="INSTRUCTION" missed="0" covered="27"/>
+<counter type="BRANCH" missed="0" covered="8"/>
+<counter type="LINE" missed="0" covered="7"/>
+</method>
+<method name="clave" desc="(Ljava/lang/String;)Ljava/lang/String;">
+<counter type="INSTRUCTION" missed="0" covered="37"/>
+<counter type="BRANCH" missed="0" covered="8"/>
+<counter type="LINE" missed="0" covered="6"/>
+</method>
+<method name="hora" desc="(Ljava/lang/String;)Ljava/lang/String;">
+<counter type="INSTRUCTION" missed="0" covered="15"/>
+<counter type="BRANCH" missed="0" covered="4"/>
+<counter type="LINE" missed="0" covered="4"/>
+</method>
+<method name="nombre" desc="(Ljava/lang/String;)Ljava/lang/String;">
+<counter type="INSTRUCTION" missed="0" covered="43"/>
+<counter type="BRANCH" missed="0" covered="12"/>
+<counter type="LINE" missed="0" covered="7"/>
+</method>
+<method name="correo" desc="(Ljava/lang/String;)Ljava/lang/String;">
+<counter type="INSTRUCTION" missed="0" covered="21"/>
+<counter type="BRANCH" missed="0" covered="4"/>
+<counter type="LINE" missed="0" covered="5"/>
+</method>
+<method name="motivo" desc="(Ljava/lang/String;)Ljava/lang/String;">
+<counter type="INSTRUCTION" missed="0" covered="26"/>
+<counter type="BRANCH" missed="0" covered="6"/>
+<counter type="LINE" missed="0" covered="6"/>
+</method>
+<method name="dominio" desc="(Ljava/lang/String;)Ljava/lang/String;">
+<counter type="INSTRUCTION" missed="0" covered="7"/>
+<counter type="BRANCH" missed="0" covered="2"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="claveLogin" desc="(Ljava/lang/String;)Ljava/lang/String;">
+<counter type="INSTRUCTION" missed="0" covered="8"/>
+<counter type="BRANCH" missed="0" covered="2"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="mensaje" desc="(Ljava/lang/String;)Ljava/lang/String;">
+<counter type="INSTRUCTION" missed="0" covered="20"/>
+<counter type="BRANCH" missed="0" covered="4"/>
+<counter type="LINE" missed="0" covered="5"/>
+</method>
+<method name="confirmarClave" desc="(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;">
+<counter type="INSTRUCTION" missed="0" covered="15"/>
+<counter type="BRANCH" missed="0" covered="4"/>
+<counter type="LINE" missed="0" covered="4"/>
+</method>
+<method name="&lt;clinit&gt;" desc="()V">
+<counter type="INSTRUCTION" missed="0" covered="12"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="2"/>
+</method>
+<method name="animo" desc="(Ljava/lang/Integer;)Ljava/lang/String;">
+<counter type="INSTRUCTION" missed="0" covered="14"/>
+<counter type="BRANCH" missed="0" covered="4"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="seleccion" desc="(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;">
+<counter type="INSTRUCTION" missed="0" covered="14"/>
+<counter type="BRANCH" missed="0" covered="4"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="290"/>
+<counter type="BRANCH" missed="0" covered="70"/>
+<counter type="LINE" missed="0" covered="57"/>
+<counter type="METHOD" missed="0" covered="15"/>
+</class>
+<sourcefile name="Validadores.kt">
+<line nr="10" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="11" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="14" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="15" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="16" mi="0" ci="7" mb="0" cb="2"/>
+<line nr="17" mi="0" ci="6" mb="0" cb="2"/>
+<line nr="18" mi="0" ci="6" mb="0" cb="2"/>
+<line nr="19" mi="0" ci="17" mb="0" cb="6"/>
+<line nr="20" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="25" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="26" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="27" mi="0" ci="7" mb="0" cb="2"/>
+<line nr="28" mi="0" ci="7" mb="0" cb="2"/>
+<line nr="29" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="34" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="35" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="36" mi="0" ci="6" mb="0" cb="2"/>
+<line nr="37" mi="0" ci="4" mb="0" cb="2"/>
+<line nr="38" mi="0" ci="6" mb="0" cb="2"/>
+<line nr="39" mi="0" ci="6" mb="0" cb="2"/>
+<line nr="40" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="44" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="45" mi="0" ci="7" mb="0" cb="2"/>
+<line nr="46" mi="0" ci="6" mb="0" cb="2"/>
+<line nr="47" mi="0" ci="11" mb="0" cb="2"/>
+<line nr="48" mi="0" ci="11" mb="0" cb="2"/>
+<line nr="49" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="52" mi="0" ci="8" mb="0" cb="2"/>
+<line nr="54" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="55" mi="0" ci="7" mb="0" cb="2"/>
+<line nr="56" mi="0" ci="6" mb="0" cb="2"/>
+<line nr="57" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="61" mi="0" ci="5" mb="0" cb="2"/>
+<line nr="64" mi="0" ci="14" mb="0" cb="4"/>
+<line nr="67" mi="0" ci="7" mb="0" cb="2"/>
+<line nr="70" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="71" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="72" mi="0" ci="7" mb="0" cb="2"/>
+<line nr="73" mi="0" ci="6" mb="0" cb="2"/>
+<line nr="74" mi="0" ci="6" mb="0" cb="2"/>
+<line nr="75" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="80" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="81" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="82" mi="0" ci="7" mb="0" cb="2"/>
+<line nr="83" mi="0" ci="6" mb="0" cb="2"/>
+<line nr="84" mi="0" ci="6" mb="0" cb="2"/>
+<line nr="85" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="90" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="91" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="92" mi="0" ci="7" mb="0" cb="2"/>
+<line nr="93" mi="0" ci="6" mb="0" cb="2"/>
+<line nr="94" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="98" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="99" mi="0" ci="6" mb="0" cb="2"/>
+<line nr="100" mi="0" ci="7" mb="0" cb="2"/>
+<line nr="101" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="105" mi="0" ci="14" mb="0" cb="4"/>
+<counter type="INSTRUCTION" missed="0" covered="290"/>
+<counter type="BRANCH" missed="0" covered="70"/>
+<counter type="LINE" missed="0" covered="57"/>
+</sourcefile>
+<counter type="INSTRUCTION" missed="0" covered="290"/>
+<counter type="BRANCH" missed="0" covered="70"/>
+<counter type="LINE" missed="0" covered="57"/>
+<counter type="METHOD" missed="0" covered="15"/>
+<counter type="CLASS" missed="0" covered="1"/>
+</package>
+<package name="cl/duoc/vitairosm/viewmodel">
+<class name="cl/duoc/vitairosm/viewmodel/AgendaUiState" sourcefilename="AgendaViewModel.kt">
+<method name="&lt;init&gt;" desc="(Lcl/duoc/vitairosm/viewmodel/AgendarFormUiState;Ljava/util/List;Ljava/util/List;Ljava/util/List;ZLjava/lang/String;)V">
+<counter type="INSTRUCTION" missed="0" covered="59"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="6"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="59"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="6"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/viewmodel/AgendaViewModel" sourcefilename="AgendaViewModel.kt">
+<method name="onRecordatorio" desc="(Z)V">
+<counter type="INSTRUCTION" missed="0" covered="22"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="&lt;init&gt;" desc="(Lcl/duoc/vitairosm/data/VitairosRepository;Lkotlin/jvm/functions/Function1;)V">
+<counter type="INSTRUCTION" missed="0" covered="80"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="8"/>
+</method>
+<method name="onMotivoBlur" desc="()V">
+<counter type="INSTRUCTION" missed="0" covered="29"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="limpiarFormulario" desc="()V">
+<counter type="INSTRUCTION" missed="0" covered="21"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="cancelar" desc="(Ljava/lang/String;)V">
+<counter type="INSTRUCTION" missed="0" covered="16"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="editar" desc="(Lcl/duoc/vitairosm/model/Cita;)V">
+<counter type="INSTRUCTION" missed="0" covered="35"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="8"/>
+</method>
+<method name="onHora" desc="(Ljava/lang/String;)V">
+<counter type="INSTRUCTION" missed="0" covered="22"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="onPermisoDenegado" desc="()V">
+<counter type="INSTRUCTION" missed="0" covered="22"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="2"/>
+</method>
+<method name="recargar" desc="()V">
+<counter type="INSTRUCTION" missed="0" covered="15"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="onFecha" desc="(Ljava/lang/String;)V">
+<counter type="INSTRUCTION" missed="0" covered="22"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="confirmarCita" desc="(Lkotlin/jvm/functions/Function0;)V">
+<counter type="INSTRUCTION" missed="6" covered="250"/>
+<counter type="BRANCH" missed="8" covered="24"/>
+<counter type="LINE" missed="0" covered="23"/>
+</method>
+<method name="onMotivoChange" desc="(Ljava/lang/String;)V">
+<counter type="INSTRUCTION" missed="0" covered="30"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="getEstado" desc="()Lkotlinx/coroutines/flow/StateFlow;">
+<counter type="INSTRUCTION" missed="0" covered="2"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="onProfesional" desc="(I)V">
+<counter type="INSTRUCTION" missed="0" covered="23"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="eliminar" desc="(Ljava/lang/String;)V">
+<counter type="INSTRUCTION" missed="0" covered="16"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<counter type="INSTRUCTION" missed="6" covered="605"/>
+<counter type="BRANCH" missed="8" covered="24"/>
+<counter type="LINE" missed="0" covered="52"/>
+<counter type="METHOD" missed="0" covered="15"/>
+</class>
+<class name="cl/duoc/vitairosm/viewmodel/AgendaViewModel$cancelar$1" sourcefilename="AgendaViewModel.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="21"/>
+<counter type="BRANCH" missed="1" covered="1"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="21"/>
+<counter type="BRANCH" missed="1" covered="1"/>
+<counter type="LINE" missed="0" covered="1"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/viewmodel/AgendaViewModel$confirmarCita$4" sourcefilename="AgendaViewModel.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="128"/>
+<counter type="BRANCH" missed="2" covered="12"/>
+<counter type="LINE" missed="0" covered="15"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="128"/>
+<counter type="BRANCH" missed="2" covered="12"/>
+<counter type="LINE" missed="0" covered="15"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/viewmodel/AgendaViewModel$eliminar$1" sourcefilename="AgendaViewModel.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="21"/>
+<counter type="BRANCH" missed="1" covered="1"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="21"/>
+<counter type="BRANCH" missed="1" covered="1"/>
+<counter type="LINE" missed="0" covered="1"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/viewmodel/AgendaViewModel$estado$1" sourcefilename="AgendaViewModel.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="63"/>
+<counter type="BRANCH" missed="0" covered="4"/>
+<counter type="LINE" missed="0" covered="9"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="63"/>
+<counter type="BRANCH" missed="0" covered="4"/>
+<counter type="LINE" missed="0" covered="9"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/viewmodel/AgendaViewModel$recargar$1" sourcefilename="AgendaViewModel.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="23"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="23"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/viewmodel/AgendarFormUiState" sourcefilename="AgendaViewModel.kt">
+<method name="&lt;init&gt;" desc="(Ljava/lang/String;Lcl/duoc/vitairosm/model/Cita;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcl/duoc/vitairosm/model/Campo;ZLjava/lang/String;ZLjava/lang/String;)V">
+<counter type="INSTRUCTION" missed="0" covered="102"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="13"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="102"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="13"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/viewmodel/AuthViewModel" sourcefilename="AuthViewModel.kt">
+<method name="onCorreoBlur" desc="()V">
+<counter type="INSTRUCTION" missed="0" covered="24"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="onLoginClave" desc="(Ljava/lang/String;)V">
+<counter type="INSTRUCTION" missed="0" covered="21"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="limpiar" desc="()V">
+<counter type="INSTRUCTION" missed="0" covered="28"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="2"/>
+</method>
+<method name="onEdadBlur" desc="()V">
+<counter type="INSTRUCTION" missed="0" covered="24"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="&lt;init&gt;" desc="(Lcl/duoc/vitairosm/data/VitairosRepository;)V">
+<counter type="INSTRUCTION" missed="0" covered="47"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="5"/>
+</method>
+<method name="iniciarSesion" desc="(Lkotlin/jvm/functions/Function0;)V">
+<counter type="INSTRUCTION" missed="0" covered="61"/>
+<counter type="BRANCH" missed="1" covered="3"/>
+<counter type="LINE" missed="0" covered="5"/>
+</method>
+<method name="onNombre" desc="(Ljava/lang/String;)V">
+<counter type="INSTRUCTION" missed="0" covered="25"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="onLoginCorreo" desc="(Ljava/lang/String;)V">
+<counter type="INSTRUCTION" missed="0" covered="21"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="onLoginCorreoBlur" desc="()V">
+<counter type="INSTRUCTION" missed="0" covered="20"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="onConfirmar" desc="(Ljava/lang/String;)V">
+<counter type="INSTRUCTION" missed="0" covered="28"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="2"/>
+</method>
+<method name="onClaveBlur" desc="()V">
+<counter type="INSTRUCTION" missed="0" covered="24"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="onLoginClaveBlur" desc="()V">
+<counter type="INSTRUCTION" missed="0" covered="20"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="onClave" desc="(Ljava/lang/String;)V">
+<counter type="INSTRUCTION" missed="2" covered="47"/>
+<counter type="BRANCH" missed="1" covered="3"/>
+<counter type="LINE" missed="1" covered="5"/>
+</method>
+<method name="onConfirmarBlur" desc="()V">
+<counter type="INSTRUCTION" missed="0" covered="27"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="2"/>
+</method>
+<method name="onCorreo" desc="(Ljava/lang/String;)V">
+<counter type="INSTRUCTION" missed="0" covered="25"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="crearPerfil" desc="(Lkotlin/jvm/functions/Function0;)V">
+<counter type="INSTRUCTION" missed="0" covered="140"/>
+<counter type="BRANCH" missed="0" covered="4"/>
+<counter type="LINE" missed="0" covered="12"/>
+</method>
+<method name="onEdad" desc="(Ljava/lang/String;)V">
+<counter type="INSTRUCTION" missed="0" covered="35"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="2"/>
+</method>
+<method name="onNombreBlur" desc="()V">
+<counter type="INSTRUCTION" missed="0" covered="24"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="onTerminos" desc="(Z)V">
+<counter type="INSTRUCTION" missed="0" covered="17"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<counter type="INSTRUCTION" missed="2" covered="658"/>
+<counter type="BRANCH" missed="2" covered="10"/>
+<counter type="LINE" missed="1" covered="46"/>
+<counter type="METHOD" missed="0" covered="19"/>
+</class>
+<class name="cl/duoc/vitairosm/viewmodel/AuthViewModel$crearPerfil$2" sourcefilename="AuthViewModel.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="102"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="12"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="102"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="12"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/viewmodel/AuthViewModel$iniciarSesion$2" sourcefilename="AuthViewModel.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="126"/>
+<counter type="BRANCH" missed="1" covered="7"/>
+<counter type="LINE" missed="0" covered="17"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="126"/>
+<counter type="BRANCH" missed="1" covered="7"/>
+<counter type="LINE" missed="0" covered="17"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/viewmodel/HistorialUiState" sourcefilename="RegistroViewModel.kt">
+<method name="&lt;init&gt;" desc="(Ljava/util/List;Ljava/lang/String;IZLjava/lang/String;)V">
+<counter type="INSTRUCTION" missed="0" covered="35"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="5"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="35"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="5"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/viewmodel/InicioUiState" sourcefilename="InicioViewModel.kt">
+<method name="&lt;init&gt;" desc="(Ljava/lang/String;IZILjava/lang/Float;Ljava/util/List;Lcl/duoc/vitairosm/model/Cita;Lcl/duoc/vitairosm/viewmodel/ProximoPaso;)V">
+<counter type="INSTRUCTION" missed="0" covered="81"/>
+<counter type="BRANCH" missed="0" covered="2"/>
+<counter type="LINE" missed="0" covered="8"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="81"/>
+<counter type="BRANCH" missed="0" covered="2"/>
+<counter type="LINE" missed="0" covered="8"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/viewmodel/InicioViewModel" sourcefilename="InicioViewModel.kt">
+<method name="&lt;init&gt;" desc="(Lcl/duoc/vitairosm/data/VitairosRepository;)V">
+<counter type="INSTRUCTION" missed="0" covered="45"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="3"/>
+</method>
+<method name="getEstado" desc="()Lkotlinx/coroutines/flow/StateFlow;">
+<counter type="INSTRUCTION" missed="0" covered="2"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="47"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="4"/>
+<counter type="METHOD" missed="0" covered="2"/>
+</class>
+<class name="cl/duoc/vitairosm/viewmodel/InicioViewModel$estado$1" sourcefilename="InicioViewModel.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="3" covered="136"/>
+<counter type="BRANCH" missed="3" covered="17"/>
+<counter type="LINE" missed="0" covered="25"/>
+</method>
+<counter type="INSTRUCTION" missed="3" covered="136"/>
+<counter type="BRANCH" missed="3" covered="17"/>
+<counter type="LINE" missed="0" covered="25"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/viewmodel/LecturasUiState" sourcefilename="RecursosViewModel.kt">
+<method name="&lt;init&gt;" desc="(Lcl/duoc/vitairosm/data/TemaLectura;Ljava/util/List;ZLjava/lang/String;Z)V">
+<counter type="INSTRUCTION" missed="0" covered="35"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="5"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="35"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="5"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/viewmodel/LoginUiState" sourcefilename="AuthViewModel.kt">
+<method name="&lt;init&gt;" desc="(Lcl/duoc/vitairosm/model/Campo;Lcl/duoc/vitairosm/model/Campo;ZLjava/lang/String;)V">
+<counter type="INSTRUCTION" missed="0" covered="42"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="4"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="42"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="4"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/viewmodel/NuevoRegistroUiState" sourcefilename="RegistroViewModel.kt">
+<method name="getProgreso" desc="()F">
+<counter type="INSTRUCTION" missed="1" covered="37"/>
+<counter type="BRANCH" missed="1" covered="1"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="&lt;init&gt;" desc="(Ljava/lang/String;Ljava/lang/Long;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcl/duoc/vitairosm/model/Campo;ZZLjava/lang/String;)V">
+<counter type="INSTRUCTION" missed="0" covered="81"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="10"/>
+</method>
+<counter type="INSTRUCTION" missed="1" covered="118"/>
+<counter type="BRANCH" missed="1" covered="1"/>
+<counter type="LINE" missed="0" covered="11"/>
+<counter type="METHOD" missed="0" covered="2"/>
+</class>
+<class name="cl/duoc/vitairosm/viewmodel/OrientacionUiState" sourcefilename="OrientacionViewModel.kt">
+<method name="&lt;init&gt;" desc="(Lcl/duoc/vitairosm/model/Campo;Z)V">
+<counter type="INSTRUCTION" missed="0" covered="21"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="2"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="21"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="2"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/viewmodel/OrientacionViewModel" sourcefilename="OrientacionViewModel.kt">
+<method name="enviar" desc="(Ljava/lang/String;)V">
+<counter type="INSTRUCTION" missed="0" covered="60"/>
+<counter type="BRANCH" missed="0" covered="6"/>
+<counter type="LINE" missed="0" covered="6"/>
+</method>
+<method name="reiniciar" desc="()V">
+<counter type="INSTRUCTION" missed="0" covered="15"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="&lt;init&gt;" desc="(Lcl/duoc/vitairosm/data/VitairosRepository;)V">
+<counter type="INSTRUCTION" missed="0" covered="55"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="7"/>
+</method>
+<method name="getMensajes" desc="()Lkotlinx/coroutines/flow/StateFlow;">
+<counter type="INSTRUCTION" missed="0" covered="2"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="onEntradaChange" desc="(Ljava/lang/String;)V">
+<counter type="INSTRUCTION" missed="0" covered="19"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="enviar" desc="(Lcl/duoc/vitairosm/viewmodel/OrientacionViewModel;Ljava/lang/String;)V">
+<counter type="INSTRUCTION" missed="0" covered="9"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="enviarBienvenida" desc="(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="19"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="2"/>
+</method>
+<method name="nuevoMensaje" desc="(ZLjava/lang/String;Lcl/duoc/vitairosm/model/AccionSugerida;)Lcl/duoc/vitairosm/model/MensajeChat;">
+<counter type="INSTRUCTION" missed="0" covered="12"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="191"/>
+<counter type="BRANCH" missed="0" covered="6"/>
+<counter type="LINE" missed="0" covered="20"/>
+<counter type="METHOD" missed="0" covered="8"/>
+</class>
+<class name="cl/duoc/vitairosm/viewmodel/OrientacionViewModel$1" sourcefilename="OrientacionViewModel.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="27"/>
+<counter type="BRANCH" missed="1" covered="1"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="27"/>
+<counter type="BRANCH" missed="1" covered="1"/>
+<counter type="LINE" missed="0" covered="1"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/viewmodel/OrientacionViewModel$enviar$2" sourcefilename="OrientacionViewModel.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="90"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="6"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="90"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="6"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/viewmodel/OrientacionViewModel$reiniciar$1" sourcefilename="OrientacionViewModel.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="24"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="2"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="24"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="2"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/viewmodel/ProximoPaso" sourcefilename="InicioViewModel.kt">
+<method name="&lt;clinit&gt;" desc="()V">
+<counter type="INSTRUCTION" missed="0" covered="24"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="24"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/viewmodel/RecursosViewModel" sourcefilename="RecursosViewModel.kt">
+<method name="&lt;init&gt;" desc="(Lcl/duoc/vitairosm/data/LecturasRepository;)V">
+<counter type="INSTRUCTION" missed="0" covered="36"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="3"/>
+</method>
+<method name="iniciar" desc="()V">
+<counter type="INSTRUCTION" missed="0" covered="19"/>
+<counter type="BRANCH" missed="0" covered="4"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="seleccionar" desc="(Lcl/duoc/vitairosm/data/TemaLectura;)V">
+<counter type="INSTRUCTION" missed="0" covered="40"/>
+<counter type="BRANCH" missed="0" covered="2"/>
+<counter type="LINE" missed="0" covered="3"/>
+</method>
+<method name="reintentar" desc="()V">
+<counter type="INSTRUCTION" missed="0" covered="7"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="102"/>
+<counter type="BRANCH" missed="0" covered="6"/>
+<counter type="LINE" missed="0" covered="8"/>
+<counter type="METHOD" missed="0" covered="4"/>
+</class>
+<class name="cl/duoc/vitairosm/viewmodel/RecursosViewModel$seleccionar$1" sourcefilename="RecursosViewModel.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="67"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="5"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="67"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="5"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/viewmodel/RegistroUsuarioUiState" sourcefilename="AuthViewModel.kt">
+<method name="getProgreso" desc="()F">
+<counter type="INSTRUCTION" missed="0" covered="54"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="4"/>
+</method>
+<method name="&lt;init&gt;" desc="(Lcl/duoc/vitairosm/model/Campo;Lcl/duoc/vitairosm/model/Campo;Lcl/duoc/vitairosm/model/Campo;Lcl/duoc/vitairosm/model/Campo;Lcl/duoc/vitairosm/model/Campo;ZLjava/lang/String;Z)V">
+<counter type="INSTRUCTION" missed="0" covered="91"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="8"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="145"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="12"/>
+<counter type="METHOD" missed="0" covered="2"/>
+</class>
+<class name="cl/duoc/vitairosm/viewmodel/RegistroViewModel" sourcefilename="RegistroViewModel.kt">
+<method name="getHistorial" desc="()Lkotlinx/coroutines/flow/StateFlow;">
+<counter type="INSTRUCTION" missed="0" covered="2"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="resumenParaCompartir" desc="()Ljava/lang/String;">
+<counter type="INSTRUCTION" missed="0" covered="49"/>
+<counter type="BRANCH" missed="0" covered="2"/>
+<counter type="LINE" missed="0" covered="8"/>
+</method>
+<method name="setFiltro" desc="(Ljava/lang/String;)V">
+<counter type="INSTRUCTION" missed="0" covered="4"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="&lt;init&gt;" desc="(Lcl/duoc/vitairosm/data/VitairosRepository;)V">
+<counter type="INSTRUCTION" missed="0" covered="69"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="6"/>
+</method>
+<method name="limpiarFormulario" desc="()V">
+<counter type="INSTRUCTION" missed="0" covered="18"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="onNotaBlur" desc="()V">
+<counter type="INSTRUCTION" missed="0" covered="26"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="editar" desc="(Lcl/duoc/vitairosm/model/RegistroEmocional;)V">
+<counter type="INSTRUCTION" missed="0" covered="35"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="7"/>
+</method>
+<method name="guardar" desc="(Lkotlin/jvm/functions/Function1;)V">
+<counter type="INSTRUCTION" missed="1" covered="119"/>
+<counter type="BRANCH" missed="1" covered="7"/>
+<counter type="LINE" missed="0" covered="10"/>
+</method>
+<method name="recargar" desc="()V">
+<counter type="INSTRUCTION" missed="0" covered="15"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="onDominio" desc="(Ljava/lang/String;)V">
+<counter type="INSTRUCTION" missed="0" covered="19"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="onAnimo" desc="(I)V">
+<counter type="INSTRUCTION" missed="0" covered="20"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="eliminar" desc="(Ljava/lang/String;)V">
+<counter type="INSTRUCTION" missed="0" covered="16"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="onNotaChange" desc="(Ljava/lang/String;)V">
+<counter type="INSTRUCTION" missed="0" covered="30"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="5"/>
+</method>
+<counter type="INSTRUCTION" missed="1" covered="422"/>
+<counter type="BRANCH" missed="1" covered="9"/>
+<counter type="LINE" missed="0" covered="44"/>
+<counter type="METHOD" missed="0" covered="13"/>
+</class>
+<class name="cl/duoc/vitairosm/viewmodel/RegistroViewModel$eliminar$1" sourcefilename="RegistroViewModel.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="25"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="25"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/viewmodel/RegistroViewModel$guardar$4" sourcefilename="RegistroViewModel.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="102"/>
+<counter type="BRANCH" missed="0" covered="6"/>
+<counter type="LINE" missed="0" covered="13"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="102"/>
+<counter type="BRANCH" missed="0" covered="6"/>
+<counter type="LINE" missed="0" covered="13"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/viewmodel/RegistroViewModel$historial$1" sourcefilename="RegistroViewModel.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="37"/>
+<counter type="BRANCH" missed="0" covered="2"/>
+<counter type="LINE" missed="0" covered="7"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="37"/>
+<counter type="BRANCH" missed="0" covered="2"/>
+<counter type="LINE" missed="0" covered="7"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/viewmodel/RegistroViewModel$recargar$1" sourcefilename="RegistroViewModel.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="23"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="23"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/viewmodel/SesionUiState" sourcefilename="SesionViewModel.kt">
+<method name="&lt;init&gt;" desc="(ZLcl/duoc/vitairosm/model/PreferenciasApp;Lcl/duoc/vitairosm/model/Usuario;ZLjava/lang/String;Lcl/duoc/vitairosm/model/Campo;ZZLjava/lang/String;)V">
+<counter type="INSTRUCTION" missed="0" covered="89"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="9"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="89"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="9"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/viewmodel/SesionViewModel" sourcefilename="SesionViewModel.kt">
+<method name="confirmarAviso" desc="(Lkotlin/jvm/functions/Function0;)V">
+<counter type="INSTRUCTION" missed="0" covered="42"/>
+<counter type="BRANCH" missed="0" covered="2"/>
+<counter type="LINE" missed="0" covered="3"/>
+</method>
+<method name="onAvisoChange" desc="(Z)V">
+<counter type="INSTRUCTION" missed="0" covered="18"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="mostrarMensaje" desc="(Ljava/lang/String;)V">
+<counter type="INSTRUCTION" missed="0" covered="18"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="&lt;init&gt;" desc="(Lcl/duoc/vitairosm/data/VitairosRepository;)V">
+<counter type="INSTRUCTION" missed="0" covered="46"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="6"/>
+</method>
+<method name="onRecordatorios" desc="(Z)V">
+<counter type="INSTRUCTION" missed="0" covered="16"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="onPermisoDenegado" desc="()V">
+<counter type="INSTRUCTION" missed="0" covered="18"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="2"/>
+</method>
+<method name="guardarHora" desc="()V">
+<counter type="INSTRUCTION" missed="0" covered="49"/>
+<counter type="BRANCH" missed="0" covered="2"/>
+<counter type="LINE" missed="0" covered="4"/>
+</method>
+<method name="cerrarSesion" desc="(Lkotlin/jvm/functions/Function0;)V">
+<counter type="INSTRUCTION" missed="0" covered="16"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="onHoraChange" desc="(Ljava/lang/String;)V">
+<counter type="INSTRUCTION" missed="0" covered="28"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="limpiarMensaje" desc="()V">
+<counter type="INSTRUCTION" missed="0" covered="18"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="importarDatosLocales" desc="()V">
+<counter type="INSTRUCTION" missed="0" covered="9"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="onModoOscuro" desc="(Z)V">
+<counter type="INSTRUCTION" missed="0" covered="16"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="cargarDatosPrueba" desc="()V">
+<counter type="INSTRUCTION" missed="0" covered="9"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="operarDatos" desc="(Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V">
+<counter type="INSTRUCTION" missed="0" covered="41"/>
+<counter type="BRANCH" missed="0" covered="2"/>
+<counter type="LINE" missed="0" covered="3"/>
+</method>
+<method name="onHoraBlur" desc="()V">
+<counter type="INSTRUCTION" missed="0" covered="25"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="borrarDatos" desc="()V">
+<counter type="INSTRUCTION" missed="0" covered="9"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="378"/>
+<counter type="BRANCH" missed="0" covered="6"/>
+<counter type="LINE" missed="0" covered="29"/>
+<counter type="METHOD" missed="0" covered="16"/>
+</class>
+<class name="cl/duoc/vitairosm/viewmodel/SesionViewModel$1" sourcefilename="SesionViewModel.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="37"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="37"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/viewmodel/SesionViewModel$1$3" sourcefilename="SesionViewModel.kt">
+<method name="invoke" desc="(Lcl/duoc/vitairosm/model/PreferenciasApp;Lcl/duoc/vitairosm/model/Usuario;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="5"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="5"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/viewmodel/SesionViewModel$1$4" sourcefilename="SesionViewModel.kt">
+<method name="emit" desc="(Lkotlin/Triple;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="43"/>
+<counter type="BRANCH" missed="0" covered="2"/>
+<counter type="LINE" missed="0" covered="9"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="43"/>
+<counter type="BRANCH" missed="0" covered="2"/>
+<counter type="LINE" missed="0" covered="9"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/viewmodel/SesionViewModel$cerrarSesion$1" sourcefilename="SesionViewModel.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="17"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="2"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="17"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="2"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/viewmodel/SesionViewModel$confirmarAviso$2" sourcefilename="SesionViewModel.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="17"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="2"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="17"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="2"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/viewmodel/SesionViewModel$guardarHora$2" sourcefilename="SesionViewModel.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="23"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="2"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="23"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="2"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/viewmodel/SesionViewModel$onModoOscuro$1" sourcefilename="SesionViewModel.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="25"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="25"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/viewmodel/SesionViewModel$onPermisoDenegado$1" sourcefilename="SesionViewModel.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="24"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="24"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/viewmodel/SesionViewModel$onRecordatorios$1" sourcefilename="SesionViewModel.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="25"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="25"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/viewmodel/SesionViewModel$operarDatos$2" sourcefilename="SesionViewModel.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="5" covered="82"/>
+<counter type="BRANCH" missed="1" covered="1"/>
+<counter type="LINE" missed="1" covered="2"/>
+</method>
+<counter type="INSTRUCTION" missed="5" covered="82"/>
+<counter type="BRANCH" missed="1" covered="1"/>
+<counter type="LINE" missed="1" covered="2"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<sourcefile name="OrientacionViewModel.kt">
+<line nr="22" mi="0" ci="14" mb="0" cb="0"/>
+<line nr="23" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="26" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="28" mi="0" ci="10" mb="0" cb="0"/>
+<line nr="29" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="31" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="32" mi="0" ci="16" mb="0" cb="0"/>
+<line nr="34" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="35" mi="0" ci="15" mb="0" cb="0"/>
+<line nr="36" mi="0" ci="27" mb="1" cb="1"/>
+<line nr="38" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="41" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="42" mi="0" ci="16" mb="0" cb="0"/>
+<line nr="46" mi="0" ci="12" mb="0" cb="0"/>
+<line nr="49" mi="0" ci="19" mb="0" cb="0"/>
+<line nr="52" mi="0" ci="9" mb="0" cb="0"/>
+<line nr="53" mi="0" ci="6" mb="0" cb="2"/>
+<line nr="54" mi="0" ci="14" mb="0" cb="2"/>
+<line nr="55" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="56" mi="0" ci="2" mb="0" cb="2"/>
+<line nr="57" mi="0" ci="18" mb="0" cb="0"/>
+<line nr="60" mi="0" ci="16" mb="0" cb="0"/>
+<line nr="61" mi="0" ci="17" mb="0" cb="0"/>
+<line nr="62" mi="0" ci="19" mb="0" cb="0"/>
+<line nr="63" mi="0" ci="11" mb="0" cb="0"/>
+<line nr="64" mi="0" ci="6" mb="0" cb="0"/>
+<line nr="65" mi="0" ci="24" mb="0" cb="0"/>
+<line nr="66" mi="0" ci="13" mb="0" cb="0"/>
+<line nr="71" mi="0" ci="15" mb="0" cb="0"/>
+<line nr="72" mi="0" ci="12" mb="0" cb="0"/>
+<line nr="73" mi="0" ci="12" mb="0" cb="0"/>
+<counter type="INSTRUCTION" missed="0" covered="353"/>
+<counter type="BRANCH" missed="1" covered="7"/>
+<counter type="LINE" missed="0" covered="31"/>
+</sourcefile>
+<sourcefile name="AgendaViewModel.kt">
+<line nr="26" mi="0" ci="11" mb="0" cb="0"/>
+<line nr="27" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="28" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="29" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="30" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="31" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="32" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="33" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="34" mi="0" ci="14" mb="0" cb="0"/>
+<line nr="35" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="36" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="37" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="38" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="42" mi="0" ci="24" mb="0" cb="0"/>
+<line nr="43" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="44" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="45" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="46" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="47" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="51" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="52" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="53" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="55" mi="0" ci="21" mb="0" cb="0"/>
+<line nr="57" mi="0" ci="8" mb="0" cb="0"/>
+<line nr="58" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="60" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="61" mi="0" ci="13" mb="0" cb="0"/>
+<line nr="62" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="63" mi="0" ci="17" mb="0" cb="2"/>
+<line nr="64" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="65" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="66" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="67" mi="0" ci="12" mb="0" cb="0"/>
+<line nr="68" mi="0" ci="22" mb="0" cb="2"/>
+<line nr="69" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="70" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="72" mi="0" ci="23" mb="0" cb="0"/>
+<line nr="75" mi="0" ci="38" mb="0" cb="0"/>
+<line nr="79" mi="0" ci="23" mb="0" cb="0"/>
+<line nr="83" mi="0" ci="22" mb="0" cb="0"/>
+<line nr="87" mi="0" ci="22" mb="0" cb="0"/>
+<line nr="91" mi="0" ci="30" mb="0" cb="0"/>
+<line nr="95" mi="0" ci="29" mb="0" cb="0"/>
+<line nr="99" mi="0" ci="22" mb="0" cb="0"/>
+<line nr="103" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="104" mi="0" ci="17" mb="0" cb="0"/>
+<line nr="109" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="110" mi="0" ci="3" mb="0" cb="2"/>
+<line nr="111" mi="0" ci="21" mb="0" cb="2"/>
+<line nr="112" mi="0" ci="9" mb="0" cb="0"/>
+<line nr="113" mi="0" ci="12" mb="0" cb="2"/>
+<line nr="114" mi="0" ci="6" mb="0" cb="0"/>
+<line nr="115" mi="0" ci="8" mb="0" cb="0"/>
+<line nr="117" mi="0" ci="5" mb="1" cb="3"/>
+<line nr="118" mi="0" ci="22" mb="0" cb="2"/>
+<line nr="119" mi="1" ci="14" mb="1" cb="1"/>
+<line nr="120" mi="0" ci="22" mb="2" cb="2"/>
+<line nr="121" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="122" mi="0" ci="4" mb="0" cb="2"/>
+<line nr="123" mi="2" ci="2" mb="1" cb="1"/>
+<line nr="124" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="128" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="129" mi="0" ci="17" mb="0" cb="0"/>
+<line nr="131" mi="0" ci="32" mb="0" cb="4"/>
+<line nr="133" mi="1" ci="7" mb="1" cb="1"/>
+<line nr="134" mi="1" ci="5" mb="1" cb="1"/>
+<line nr="135" mi="1" ci="5" mb="1" cb="1"/>
+<line nr="136" mi="0" ci="22" mb="0" cb="0"/>
+<line nr="137" mi="0" ci="21" mb="0" cb="0"/>
+<line nr="138" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="139" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="140" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="141" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="142" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="143" mi="0" ci="6" mb="0" cb="0"/>
+<line nr="144" mi="0" ci="10" mb="1" cb="3"/>
+<line nr="145" mi="0" ci="9" mb="0" cb="2"/>
+<line nr="146" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="148" mi="0" ci="23" mb="0" cb="2"/>
+<line nr="149" mi="0" ci="2" mb="0" cb="2"/>
+<line nr="150" mi="0" ci="23" mb="0" cb="0"/>
+<line nr="153" mi="0" ci="22" mb="0" cb="0"/>
+<line nr="154" mi="0" ci="13" mb="1" cb="3"/>
+<line nr="155" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="160" mi="0" ci="16" mb="0" cb="0"/>
+<line nr="161" mi="0" ci="21" mb="1" cb="1"/>
+<line nr="166" mi="0" ci="16" mb="0" cb="0"/>
+<line nr="167" mi="0" ci="21" mb="1" cb="1"/>
+<line nr="172" mi="0" ci="14" mb="0" cb="0"/>
+<line nr="173" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="174" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="175" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="176" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="177" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="178" mi="0" ci="9" mb="0" cb="0"/>
+<line nr="179" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="184" mi="0" ci="21" mb="0" cb="0"/>
+<counter type="INSTRUCTION" missed="6" covered="1022"/>
+<counter type="BRANCH" missed="12" covered="42"/>
+<counter type="LINE" missed="0" covered="98"/>
+</sourcefile>
+<sourcefile name="AuthViewModel.kt">
+<line nr="19" mi="0" ci="14" mb="0" cb="0"/>
+<line nr="20" mi="0" ci="14" mb="0" cb="0"/>
+<line nr="21" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="22" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="26" mi="0" ci="14" mb="0" cb="0"/>
+<line nr="27" mi="0" ci="14" mb="0" cb="0"/>
+<line nr="28" mi="0" ci="14" mb="0" cb="0"/>
+<line nr="29" mi="0" ci="14" mb="0" cb="0"/>
+<line nr="30" mi="0" ci="14" mb="0" cb="0"/>
+<line nr="31" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="32" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="33" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="36" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="37" mi="0" ci="31" mb="0" cb="0"/>
+<line nr="38" mi="0" ci="14" mb="0" cb="0"/>
+<line nr="39" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="42" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="44" mi="0" ci="12" mb="0" cb="0"/>
+<line nr="45" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="47" mi="0" ci="16" mb="0" cb="0"/>
+<line nr="48" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="50" mi="0" ci="21" mb="0" cb="0"/>
+<line nr="51" mi="0" ci="20" mb="0" cb="0"/>
+<line nr="52" mi="0" ci="21" mb="0" cb="0"/>
+<line nr="53" mi="0" ci="20" mb="0" cb="0"/>
+<line nr="56" mi="0" ci="12" mb="0" cb="0"/>
+<line nr="57" mi="0" ci="12" mb="0" cb="0"/>
+<line nr="58" mi="0" ci="13" mb="0" cb="0"/>
+<line nr="59" mi="0" ci="6" mb="1" cb="3"/>
+<line nr="61" mi="0" ci="18" mb="0" cb="0"/>
+<line nr="62" mi="0" ci="14" mb="0" cb="0"/>
+<line nr="63" mi="0" ci="10" mb="0" cb="0"/>
+<line nr="64" mi="0" ci="14" mb="0" cb="0"/>
+<line nr="65" mi="0" ci="3" mb="0" cb="2"/>
+<line nr="66" mi="0" ci="15" mb="1" cb="1"/>
+<line nr="67" mi="0" ci="11" mb="0" cb="0"/>
+<line nr="68" mi="0" ci="2" mb="0" cb="2"/>
+<line nr="69" mi="0" ci="19" mb="0" cb="0"/>
+<line nr="70" mi="0" ci="14" mb="0" cb="0"/>
+<line nr="71" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="73" mi="0" ci="6" mb="0" cb="0"/>
+<line nr="74" mi="0" ci="6" mb="0" cb="0"/>
+<line nr="75" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="76" mi="0" ci="2" mb="0" cb="2"/>
+<line nr="77" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="79" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="81" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="87" mi="0" ci="25" mb="0" cb="0"/>
+<line nr="88" mi="0" ci="24" mb="0" cb="0"/>
+<line nr="89" mi="0" ci="25" mb="0" cb="0"/>
+<line nr="90" mi="0" ci="24" mb="0" cb="0"/>
+<line nr="93" mi="0" ci="10" mb="0" cb="0"/>
+<line nr="94" mi="0" ci="25" mb="0" cb="0"/>
+<line nr="97" mi="0" ci="24" mb="0" cb="0"/>
+<line nr="100" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="101" mi="0" ci="10" mb="0" cb="0"/>
+<line nr="102" mi="0" ci="9" mb="1" cb="3"/>
+<line nr="103" mi="0" ci="11" mb="0" cb="0"/>
+<line nr="105" mi="2" ci="0" mb="0" cb="0"/>
+<line nr="107" mi="0" ci="12" mb="0" cb="0"/>
+<line nr="111" mi="0" ci="24" mb="0" cb="0"/>
+<line nr="114" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="115" mi="0" ci="23" mb="0" cb="0"/>
+<line nr="120" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="121" mi="0" ci="22" mb="0" cb="0"/>
+<line nr="125" mi="0" ci="17" mb="0" cb="0"/>
+<line nr="128" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="129" mi="0" ci="9" mb="0" cb="0"/>
+<line nr="130" mi="0" ci="9" mb="0" cb="0"/>
+<line nr="131" mi="0" ci="9" mb="0" cb="0"/>
+<line nr="132" mi="0" ci="9" mb="0" cb="0"/>
+<line nr="133" mi="0" ci="11" mb="0" cb="0"/>
+<line nr="134" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="135" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="136" mi="0" ci="12" mb="0" cb="0"/>
+<line nr="138" mi="0" ci="44" mb="0" cb="2"/>
+<line nr="139" mi="0" ci="2" mb="0" cb="2"/>
+<line nr="141" mi="0" ci="20" mb="0" cb="0"/>
+<line nr="142" mi="0" ci="18" mb="0" cb="0"/>
+<line nr="143" mi="0" ci="10" mb="0" cb="0"/>
+<line nr="144" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="145" mi="0" ci="14" mb="0" cb="0"/>
+<line nr="146" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="147" mi="0" ci="6" mb="0" cb="0"/>
+<line nr="148" mi="0" ci="12" mb="0" cb="0"/>
+<line nr="149" mi="0" ci="6" mb="0" cb="0"/>
+<line nr="150" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="151" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="154" mi="0" ci="18" mb="0" cb="0"/>
+<line nr="155" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="160" mi="0" ci="12" mb="0" cb="0"/>
+<line nr="161" mi="0" ci="16" mb="0" cb="0"/>
+<counter type="INSTRUCTION" missed="2" covered="1073"/>
+<counter type="BRANCH" missed="3" covered="17"/>
+<counter type="LINE" missed="1" covered="91"/>
+</sourcefile>
+<sourcefile name="InicioViewModel.kt">
+<line nr="15" mi="0" ci="24" mb="0" cb="0"/>
+<line nr="18" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="19" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="20" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="21" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="22" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="23" mi="0" ci="32" mb="0" cb="2"/>
+<line nr="24" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="25" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="28" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="30" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="31" mi="0" ci="15" mb="0" cb="0"/>
+<line nr="32" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="33" mi="0" ci="10" mb="0" cb="0"/>
+<line nr="34" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="36" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="37" mi="0" ci="8" mb="0" cb="2"/>
+<line nr="38" mi="0" ci="4" mb="0" cb="2"/>
+<line nr="39" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="40" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="43" mi="0" ci="8" mb="0" cb="0"/>
+<line nr="44" mi="0" ci="27" mb="0" cb="2"/>
+<line nr="46" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="47" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="48" mi="1" ci="15" mb="1" cb="3"/>
+<line nr="51" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="52" mi="2" ci="9" mb="2" cb="2"/>
+<line nr="53" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="54" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="55" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="56" mi="0" ci="10" mb="0" cb="2"/>
+<line nr="57" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="58" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="59" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="60" mi="0" ci="4" mb="0" cb="2"/>
+<line nr="61" mi="0" ci="4" mb="0" cb="2"/>
+<line nr="62" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="65" mi="0" ci="25" mb="0" cb="0"/>
+<counter type="INSTRUCTION" missed="3" covered="288"/>
+<counter type="BRANCH" missed="3" covered="19"/>
+<counter type="LINE" missed="0" covered="38"/>
+</sourcefile>
+<sourcefile name="RegistroViewModel.kt">
+<line nr="22" mi="0" ci="11" mb="0" cb="0"/>
+<line nr="23" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="24" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="25" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="26" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="27" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="28" mi="0" ci="14" mb="0" cb="0"/>
+<line nr="29" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="30" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="31" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="34" mi="1" ci="37" mb="1" cb="1"/>
+<line nr="38" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="39" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="40" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="41" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="42" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="45" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="47" mi="0" ci="18" mb="0" cb="0"/>
+<line nr="48" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="50" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="52" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="53" mi="0" ci="13" mb="0" cb="0"/>
+<line nr="54" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="55" mi="0" ci="14" mb="0" cb="0"/>
+<line nr="56" mi="0" ci="13" mb="0" cb="2"/>
+<line nr="57" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="58" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="59" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="60" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="62" mi="0" ci="22" mb="0" cb="0"/>
+<line nr="65" mi="0" ci="20" mb="0" cb="0"/>
+<line nr="69" mi="0" ci="19" mb="0" cb="0"/>
+<line nr="73" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="74" mi="0" ci="12" mb="0" cb="0"/>
+<line nr="75" mi="0" ci="9" mb="0" cb="0"/>
+<line nr="76" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="77" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="82" mi="0" ci="26" mb="0" cb="0"/>
+<line nr="86" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="87" mi="0" ci="3" mb="0" cb="2"/>
+<line nr="88" mi="0" ci="9" mb="0" cb="0"/>
+<line nr="89" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="90" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="91" mi="0" ci="19" mb="0" cb="0"/>
+<line nr="92" mi="0" ci="28" mb="0" cb="4"/>
+<line nr="94" mi="1" ci="7" mb="1" cb="1"/>
+<line nr="95" mi="0" ci="19" mb="0" cb="0"/>
+<line nr="96" mi="0" ci="19" mb="0" cb="0"/>
+<line nr="97" mi="0" ci="6" mb="0" cb="0"/>
+<line nr="98" mi="0" ci="13" mb="0" cb="0"/>
+<line nr="99" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="100" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="101" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="102" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="103" mi="0" ci="6" mb="0" cb="0"/>
+<line nr="104" mi="0" ci="9" mb="0" cb="2"/>
+<line nr="106" mi="0" ci="9" mb="0" cb="2"/>
+<line nr="108" mi="0" ci="2" mb="0" cb="2"/>
+<line nr="109" mi="0" ci="20" mb="0" cb="0"/>
+<line nr="112" mi="0" ci="19" mb="0" cb="0"/>
+<line nr="113" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="118" mi="0" ci="18" mb="0" cb="0"/>
+<line nr="122" mi="0" ci="12" mb="0" cb="0"/>
+<line nr="123" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="124" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="125" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="126" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="127" mi="0" ci="9" mb="0" cb="0"/>
+<line nr="128" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="133" mi="0" ci="38" mb="0" cb="0"/>
+<line nr="137" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="141" mi="0" ci="41" mb="0" cb="0"/>
+<line nr="145" mi="0" ci="6" mb="0" cb="0"/>
+<line nr="146" mi="0" ci="4" mb="0" cb="2"/>
+<line nr="147" mi="0" ci="10" mb="0" cb="0"/>
+<line nr="148" mi="0" ci="6" mb="0" cb="0"/>
+<line nr="149" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="150" mi="0" ci="16" mb="0" cb="0"/>
+<line nr="151" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="152" mi="0" ci="1" mb="0" cb="0"/>
+<counter type="INSTRUCTION" missed="2" covered="762"/>
+<counter type="BRANCH" missed="2" covered="18"/>
+<counter type="LINE" missed="0" covered="82"/>
+</sourcefile>
+<sourcefile name="RecursosViewModel.kt">
+<line nr="15" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="16" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="17" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="18" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="19" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="22" mi="0" ci="16" mb="0" cb="0"/>
+<line nr="23" mi="0" ci="13" mb="0" cb="0"/>
+<line nr="24" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="28" mi="0" ci="19" mb="0" cb="4"/>
+<line nr="32" mi="0" ci="10" mb="0" cb="2"/>
+<line nr="33" mi="0" ci="13" mb="0" cb="0"/>
+<line nr="34" mi="0" ci="17" mb="0" cb="0"/>
+<line nr="36" mi="0" ci="52" mb="0" cb="0"/>
+<line nr="40" mi="0" ci="11" mb="0" cb="0"/>
+<line nr="41" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="42" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="43" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="49" mi="0" ci="7" mb="0" cb="0"/>
+<counter type="INSTRUCTION" missed="0" covered="204"/>
+<counter type="BRANCH" missed="0" covered="6"/>
+<counter type="LINE" missed="0" covered="18"/>
+</sourcefile>
+<sourcefile name="SesionViewModel.kt">
+<line nr="19" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="20" mi="0" ci="16" mb="0" cb="0"/>
+<line nr="21" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="22" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="23" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="24" mi="0" ci="24" mb="0" cb="0"/>
+<line nr="25" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="26" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="27" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="30" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="31" mi="0" ci="17" mb="0" cb="0"/>
+<line nr="32" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="35" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="36" mi="0" ci="15" mb="0" cb="0"/>
+<line nr="37" mi="0" ci="42" mb="0" cb="0"/>
+<line nr="38" mi="0" ci="9" mb="0" cb="0"/>
+<line nr="39" mi="0" ci="8" mb="0" cb="0"/>
+<line nr="40" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="41" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="42" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="43" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="44" mi="0" ci="17" mb="0" cb="2"/>
+<line nr="45" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="47" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="50" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="53" mi="0" ci="18" mb="0" cb="0"/>
+<line nr="57" mi="0" ci="6" mb="0" cb="2"/>
+<line nr="58" mi="0" ci="20" mb="0" cb="0"/>
+<line nr="61" mi="0" ci="16" mb="0" cb="0"/>
+<line nr="62" mi="0" ci="12" mb="0" cb="0"/>
+<line nr="63" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="68" mi="0" ci="16" mb="0" cb="0"/>
+<line nr="69" mi="0" ci="12" mb="0" cb="0"/>
+<line nr="70" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="75" mi="0" ci="41" mb="0" cb="0"/>
+<line nr="79" mi="0" ci="41" mb="0" cb="0"/>
+<line nr="83" mi="0" ci="39" mb="0" cb="0"/>
+<line nr="84" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="88" mi="0" ci="28" mb="0" cb="0"/>
+<line nr="92" mi="0" ci="25" mb="0" cb="0"/>
+<line nr="96" mi="0" ci="12" mb="0" cb="0"/>
+<line nr="97" mi="0" ci="18" mb="0" cb="0"/>
+<line nr="98" mi="0" ci="3" mb="0" cb="2"/>
+<line nr="99" mi="0" ci="16" mb="0" cb="0"/>
+<line nr="100" mi="0" ci="15" mb="0" cb="0"/>
+<line nr="101" mi="0" ci="8" mb="0" cb="0"/>
+<line nr="106" mi="0" ci="9" mb="0" cb="0"/>
+<line nr="110" mi="0" ci="9" mb="0" cb="0"/>
+<line nr="114" mi="0" ci="9" mb="0" cb="0"/>
+<line nr="118" mi="0" ci="6" mb="0" cb="2"/>
+<line nr="119" mi="0" ci="18" mb="0" cb="0"/>
+<line nr="120" mi="0" ci="17" mb="0" cb="0"/>
+<line nr="122" mi="1" ci="24" mb="1" cb="1"/>
+<line nr="124" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="126" mi="0" ci="58" mb="0" cb="0"/>
+<line nr="132" mi="0" ci="18" mb="0" cb="0"/>
+<line nr="136" mi="0" ci="18" mb="0" cb="0"/>
+<counter type="INSTRUCTION" missed="5" covered="765"/>
+<counter type="BRANCH" missed="1" covered="9"/>
+<counter type="LINE" missed="1" covered="60"/>
+</sourcefile>
+<counter type="INSTRUCTION" missed="18" covered="4467"/>
+<counter type="BRANCH" missed="22" covered="118"/>
+<counter type="LINE" missed="2" covered="418"/>
+<counter type="METHOD" missed="0" covered="116"/>
+<counter type="CLASS" missed="0" covered="44"/>
+</package>
+<package name="cl/duoc/vitairosm/domain">
+<class name="cl/duoc/vitairosm/domain/Disponibilidad" sourcefilename="Disponibilidad.kt">
+<method name="fechas" desc="(Lcl/duoc/vitairosm/domain/Disponibilidad;ILjava/time/LocalDate;)Ljava/util/List;">
+<counter type="INSTRUCTION" missed="0" covered="20"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="slots" desc="(Ljava/lang/Integer;Ljava/lang/String;Ljava/util/List;Ljava/time/LocalDateTime;Lcl/duoc/vitairosm/model/Cita;)Ljava/util/List;">
+<counter type="INSTRUCTION" missed="4" covered="111"/>
+<counter type="BRANCH" missed="6" covered="22"/>
+<counter type="LINE" missed="0" covered="14"/>
+</method>
+<method name="fechas" desc="(ILjava/time/LocalDate;)Ljava/util/List;">
+<counter type="INSTRUCTION" missed="0" covered="22"/>
+<counter type="BRANCH" missed="0" covered="2"/>
+<counter type="LINE" missed="0" covered="5"/>
+</method>
+<method name="&lt;clinit&gt;" desc="()V">
+<counter type="INSTRUCTION" missed="0" covered="5"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="slots" desc="(Lcl/duoc/vitairosm/domain/Disponibilidad;Ljava/lang/Integer;Ljava/lang/String;Ljava/util/List;Ljava/time/LocalDateTime;Lcl/duoc/vitairosm/model/Cita;)Ljava/util/List;">
+<counter type="INSTRUCTION" missed="0" covered="8"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="2"/>
+</method>
+<counter type="INSTRUCTION" missed="4" covered="166"/>
+<counter type="BRANCH" missed="6" covered="24"/>
+<counter type="LINE" missed="0" covered="23"/>
+<counter type="METHOD" missed="0" covered="5"/>
+</class>
+<class name="cl/duoc/vitairosm/domain/MotorOrientacion" sourcefilename="MotorOrientacion.kt">
+<method name="bienvenida" desc="()Lcl/duoc/vitairosm/domain/MotorOrientacion$Respuesta;">
+<counter type="INSTRUCTION" missed="0" covered="5"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="3"/>
+</method>
+<method name="&lt;clinit&gt;" desc="()V">
+<counter type="INSTRUCTION" missed="0" covered="24"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="5"/>
+</method>
+<method name="getSUGERENCIAS" desc="()Ljava/util/List;">
+<counter type="INSTRUCTION" missed="0" covered="5"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="responder" desc="(Ljava/lang/String;)Lcl/duoc/vitairosm/domain/MotorOrientacion$Respuesta;">
+<counter type="INSTRUCTION" missed="0" covered="238"/>
+<counter type="BRANCH" missed="0" covered="16"/>
+<counter type="LINE" missed="0" covered="29"/>
+</method>
+<method name="contieneAlguna" desc="(Ljava/lang/String;[Ljava/lang/String;)Z">
+<counter type="INSTRUCTION" missed="0" covered="12"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="284"/>
+<counter type="BRANCH" missed="0" covered="16"/>
+<counter type="LINE" missed="0" covered="39"/>
+<counter type="METHOD" missed="0" covered="5"/>
+</class>
+<class name="cl/duoc/vitairosm/domain/MotorOrientacion$Respuesta" sourcefilename="MotorOrientacion.kt">
+<method name="&lt;init&gt;" desc="(Ljava/lang/String;Lcl/duoc/vitairosm/model/AccionSugerida;)V">
+<counter type="INSTRUCTION" missed="0" covered="12"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="12"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<sourcefile name="MotorOrientacion.kt">
+<line nr="8" mi="0" ci="12" mb="0" cb="0"/>
+<line nr="10" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="11" mi="0" ci="16" mb="0" cb="0"/>
+<line nr="12" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="13" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="14" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="15" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="18" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="19" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="21" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="25" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="26" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="27" mi="0" ci="8" mb="0" cb="2"/>
+<line nr="28" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="30" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="32" mi="0" ci="36" mb="0" cb="2"/>
+<line nr="33" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="35" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="37" mi="0" ci="28" mb="0" cb="2"/>
+<line nr="38" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="39" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="41" mi="0" ci="32" mb="0" cb="2"/>
+<line nr="42" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="44" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="46" mi="0" ci="32" mb="0" cb="2"/>
+<line nr="47" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="48" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="50" mi="0" ci="32" mb="0" cb="2"/>
+<line nr="51" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="52" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="54" mi="0" ci="28" mb="0" cb="2"/>
+<line nr="55" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="57" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="59" mi="0" ci="16" mb="0" cb="2"/>
+<line nr="60" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="61" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="63" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="64" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="65" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="70" mi="0" ci="12" mb="0" cb="0"/>
+<counter type="INSTRUCTION" missed="0" covered="296"/>
+<counter type="BRANCH" missed="0" covered="16"/>
+<counter type="LINE" missed="0" covered="40"/>
+</sourcefile>
+<sourcefile name="Disponibilidad.kt">
+<line nr="14" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="16" mi="0" ci="20" mb="0" cb="0"/>
+<line nr="17" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="18" mi="0" ci="8" mb="0" cb="2"/>
+<line nr="19" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="20" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="21" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="27" mi="0" ci="6" mb="0" cb="0"/>
+<line nr="28" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="30" mi="0" ci="14" mb="0" cb="4"/>
+<line nr="31" mi="1" ci="2" mb="1" cb="1"/>
+<line nr="32" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="33" mi="0" ci="6" mb="0" cb="0"/>
+<line nr="34" mi="0" ci="9" mb="0" cb="0"/>
+<line nr="35" mi="0" ci="15" mb="0" cb="4"/>
+<line nr="36" mi="3" ci="17" mb="3" cb="3"/>
+<line nr="37" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="38" mi="0" ci="6" mb="0" cb="0"/>
+<line nr="39" mi="0" ci="4" mb="0" cb="2"/>
+<line nr="40" mi="0" ci="5" mb="1" cb="1"/>
+<line nr="41" mi="0" ci="5" mb="1" cb="1"/>
+<line nr="42" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="44" mi="0" ci="18" mb="0" cb="6"/>
+<counter type="INSTRUCTION" missed="4" covered="166"/>
+<counter type="BRANCH" missed="6" covered="24"/>
+<counter type="LINE" missed="0" covered="23"/>
+</sourcefile>
+<counter type="INSTRUCTION" missed="4" covered="462"/>
+<counter type="BRANCH" missed="6" covered="40"/>
+<counter type="LINE" missed="0" covered="63"/>
+<counter type="METHOD" missed="0" covered="11"/>
+<counter type="CLASS" missed="0" covered="3"/>
+</package>
+<package name="cl/duoc/vitairosm/data">
+<class name="cl/duoc/vitairosm/data/DatosPrueba" sourcefilename="DatosPrueba.kt">
+<method name="citas" desc="(J)Ljava/util/List;">
+<counter type="INSTRUCTION" missed="0" covered="51"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="4"/>
+</method>
+<method name="citas" desc="(Lcl/duoc/vitairosm/data/DatosPrueba;J)Ljava/util/List;">
+<counter type="INSTRUCTION" missed="0" covered="9"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="esDePrueba" desc="(Ljava/lang/String;)Z">
+<counter type="INSTRUCTION" missed="6" covered="0"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="1" covered="0"/>
+</method>
+<method name="registros" desc="(Lcl/duoc/vitairosm/data/DatosPrueba;J)Ljava/util/List;">
+<counter type="INSTRUCTION" missed="0" covered="12"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="registros" desc="(J)Ljava/util/List;">
+<counter type="INSTRUCTION" missed="0" covered="126"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="15"/>
+</method>
+<counter type="INSTRUCTION" missed="6" covered="198"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="1" covered="21"/>
+<counter type="METHOD" missed="1" covered="4"/>
+</class>
+<class name="cl/duoc/vitairosm/data/JsonKt" sourcefilename="Json.kt">
+<method name="leerChat" desc="(Ljava/lang/String;)Ljava/util/List;">
+<counter type="INSTRUCTION" missed="0" covered="3"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="citasAJson$lambda$6" desc="(Lcl/duoc/vitairosm/model/Cita;)Lorg/json/JSONObject;">
+<counter type="INSTRUCTION" missed="0" covered="39"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="9"/>
+</method>
+<method name="citasAJson" desc="(Ljava/util/List;)Ljava/lang/String;">
+<counter type="INSTRUCTION" missed="0" covered="3"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="leerLista" desc="(Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Ljava/util/List;">
+<counter type="INSTRUCTION" missed="2" covered="60"/>
+<counter type="BRANCH" missed="1" covered="5"/>
+<counter type="LINE" missed="0" covered="5"/>
+</method>
+<method name="leerCitas$lambda$7" desc="(Lorg/json/JSONObject;)Lcl/duoc/vitairosm/model/Cita;">
+<counter type="INSTRUCTION" missed="0" covered="44"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="9"/>
+</method>
+<method name="aArreglo" desc="(Ljava/util/List;Lkotlin/jvm/functions/Function1;)Ljava/lang/String;">
+<counter type="INSTRUCTION" missed="0" covered="20"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="3"/>
+</method>
+<method name="leerChat$lambda$10" desc="(Lorg/json/JSONObject;)Lcl/duoc/vitairosm/model/MensajeChat;">
+<counter type="INSTRUCTION" missed="2" covered="71"/>
+<counter type="BRANCH" missed="1" covered="1"/>
+<counter type="LINE" missed="0" covered="6"/>
+</method>
+<method name="usuarioAJson" desc="(Lcl/duoc/vitairosm/model/Usuario;)Ljava/lang/String;">
+<counter type="INSTRUCTION" missed="0" covered="27"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="7"/>
+</method>
+<method name="leerRegistros$lambda$5" desc="(Lorg/json/JSONObject;)Lcl/duoc/vitairosm/model/RegistroEmocional;">
+<counter type="INSTRUCTION" missed="0" covered="27"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="chatAJson" desc="(Ljava/util/List;)Ljava/lang/String;">
+<counter type="INSTRUCTION" missed="0" covered="3"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="leerCitas" desc="(Ljava/lang/String;)Ljava/util/List;">
+<counter type="INSTRUCTION" missed="0" covered="3"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="leerRegistros" desc="(Ljava/lang/String;)Ljava/util/List;">
+<counter type="INSTRUCTION" missed="0" covered="3"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="leerUsuario" desc="(Ljava/lang/String;)Lcl/duoc/vitairosm/model/Usuario;">
+<counter type="INSTRUCTION" missed="2" covered="69"/>
+<counter type="BRANCH" missed="1" covered="5"/>
+<counter type="LINE" missed="0" covered="5"/>
+</method>
+<method name="registrosAJson$lambda$4" desc="(Lcl/duoc/vitairosm/model/RegistroEmocional;)Lorg/json/JSONObject;">
+<counter type="INSTRUCTION" missed="0" covered="26"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="6"/>
+</method>
+<method name="registrosAJson" desc="(Ljava/util/List;)Ljava/lang/String;">
+<counter type="INSTRUCTION" missed="0" covered="3"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="chatAJson$lambda$8" desc="(Lcl/duoc/vitairosm/model/MensajeChat;)Lorg/json/JSONObject;">
+<counter type="INSTRUCTION" missed="0" covered="27"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="6"/>
+</method>
+<counter type="INSTRUCTION" missed="6" covered="428"/>
+<counter type="BRANCH" missed="3" covered="11"/>
+<counter type="LINE" missed="0" covered="63"/>
+<counter type="METHOD" missed="0" covered="16"/>
+</class>
+<class name="cl/duoc/vitairosm/data/Lectura" sourcefilename="LecturasRepository.kt">
+<method name="&lt;init&gt;" desc="(Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)V">
+<counter type="INSTRUCTION" missed="0" covered="17"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="17"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/data/LecturasRepository" sourcefilename="LecturasRepository.kt">
+<method name="buscar" desc="(Lcl/duoc/vitairosm/data/TemaLectura;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="6" covered="182"/>
+<counter type="BRANCH" missed="5" covered="31"/>
+<counter type="LINE" missed="0" covered="13"/>
+</method>
+<method name="&lt;init&gt;" desc="(Lcl/duoc/vitairosm/data/remote/OpenLibraryApi;Lkotlin/jvm/functions/Function0;)V">
+<counter type="INSTRUCTION" missed="0" covered="21"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="4"/>
+</method>
+<method name="&lt;init&gt;" desc="()V">
+<counter type="INSTRUCTION" missed="7" covered="0"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="1" covered="0"/>
+</method>
+<counter type="INSTRUCTION" missed="13" covered="203"/>
+<counter type="BRANCH" missed="5" covered="31"/>
+<counter type="LINE" missed="1" covered="17"/>
+<counter type="METHOD" missed="1" covered="2"/>
+</class>
+<class name="cl/duoc/vitairosm/data/LecturasRepository$Entrada" sourcefilename="LecturasRepository.kt">
+<method name="&lt;init&gt;" desc="(JLjava/util/List;)V">
+<counter type="INSTRUCTION" missed="0" covered="12"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="12"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/data/TemaLectura" sourcefilename="LecturasRepository.kt">
+<method name="&lt;init&gt;" desc="(Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;)V">
+<counter type="INSTRUCTION" missed="0" covered="14"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="&lt;clinit&gt;" desc="()V">
+<counter type="INSTRUCTION" missed="0" covered="30"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="3"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="44"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="4"/>
+<counter type="METHOD" missed="0" covered="2"/>
+</class>
+<class name="cl/duoc/vitairosm/data/VitairosRepository" sourcefilename="VitairosRepository.kt">
+<method name="cargarDatosPrueba" desc="(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="13"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="importar" desc="(Ljava/util/List;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="10"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="guardarModoOscuro" desc="(ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="15"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="guardarHora" desc="(Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="15"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="importarDatosLocales" desc="(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="82"/>
+<counter type="BRANCH" missed="0" covered="2"/>
+<counter type="LINE" missed="0" covered="7"/>
+</method>
+<method name="registrarUsuario" desc="(Lcl/duoc/vitairosm/model/Usuario;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="15"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="guardarRecordatorios" desc="(ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="15"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="emit" desc="(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="7"/>
+<counter type="BRANCH" missed="0" covered="10"/>
+<counter type="LINE" missed="0" covered="7"/>
+</method>
+<method name="recargarBitacora" desc="(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="10"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="guardarRegistro" desc="(Lcl/duoc/vitairosm/model/RegistroEmocional;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="12"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="eliminarSiExiste" desc="(Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="21"/>
+<counter type="BRANCH" missed="0" covered="2"/>
+<counter type="LINE" missed="0" covered="2"/>
+</method>
+<method name="agregarMensaje" desc="(Lcl/duoc/vitairosm/model/MensajeChat;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="15"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="aceptarOnboarding" desc="(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="14"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="&lt;init&gt;" desc="(Landroidx/datastore/core/DataStore;Lkotlin/Lazy;Lkotlin/Lazy;)V">
+<counter type="INSTRUCTION" missed="0" covered="104"/>
+<counter type="BRANCH" missed="1" covered="5"/>
+<counter type="LINE" missed="0" covered="15"/>
+</method>
+<method name="guardarCita" desc="(Lcl/duoc/vitairosm/model/Cita;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="12"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="cerrarSesion" desc="(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="14"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="borrarDatos" desc="(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="36"/>
+<counter type="BRANCH" missed="0" covered="2"/>
+<counter type="LINE" missed="0" covered="3"/>
+</method>
+<method name="instalacion" desc="(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="9" covered="42"/>
+<counter type="BRANCH" missed="1" covered="3"/>
+<counter type="LINE" missed="0" covered="3"/>
+</method>
+<method name="eliminarCita" desc="(Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="11"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="eliminarRegistro" desc="(Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="11"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="&lt;init&gt;" desc="(Landroid/content/Context;)V">
+<counter type="INSTRUCTION" missed="16" covered="0"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="4" covered="0"/>
+</method>
+<method name="recargarAgenda" desc="(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="10"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="iniciarSesion" desc="(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="14"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="cancelarCita" desc="(Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="11"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="reiniciarChat" desc="(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="14"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<counter type="INSTRUCTION" missed="25" covered="523"/>
+<counter type="BRANCH" missed="2" covered="24"/>
+<counter type="LINE" missed="4" covered="55"/>
+<counter type="METHOD" missed="1" covered="24"/>
+</class>
+<class name="cl/duoc/vitairosm/data/VitairosRepository$K" sourcefilename="VitairosRepository.kt">
+<method name="getUSUARIO" desc="()Landroidx/datastore/preferences/core/Preferences$Key;">
+<counter type="INSTRUCTION" missed="0" covered="4"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="getCHAT" desc="()Landroidx/datastore/preferences/core/Preferences$Key;">
+<counter type="INSTRUCTION" missed="0" covered="4"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="getREGISTROS" desc="()Landroidx/datastore/preferences/core/Preferences$Key;">
+<counter type="INSTRUCTION" missed="0" covered="4"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="getONBOARDING" desc="()Landroidx/datastore/preferences/core/Preferences$Key;">
+<counter type="INSTRUCTION" missed="0" covered="4"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="getOSCURO" desc="()Landroidx/datastore/preferences/core/Preferences$Key;">
+<counter type="INSTRUCTION" missed="0" covered="4"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="getHORA" desc="()Landroidx/datastore/preferences/core/Preferences$Key;">
+<counter type="INSTRUCTION" missed="0" covered="4"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="getSESION" desc="()Landroidx/datastore/preferences/core/Preferences$Key;">
+<counter type="INSTRUCTION" missed="0" covered="4"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="getRECORDATORIOS" desc="()Landroidx/datastore/preferences/core/Preferences$Key;">
+<counter type="INSTRUCTION" missed="0" covered="4"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="getCITAS" desc="()Landroidx/datastore/preferences/core/Preferences$Key;">
+<counter type="INSTRUCTION" missed="0" covered="4"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="getINSTALACION" desc="()Landroidx/datastore/preferences/core/Preferences$Key;">
+<counter type="INSTRUCTION" missed="0" covered="4"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="40"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="10"/>
+<counter type="METHOD" missed="0" covered="10"/>
+</class>
+<class name="cl/duoc/vitairosm/data/VitairosRepository$aceptarOnboarding$2" sourcefilename="VitairosRepository.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="12"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="12"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/data/VitairosRepository$agregarMensaje$2" sourcefilename="VitairosRepository.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="23"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="23"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/data/VitairosRepository$borrarDatos$2" sourcefilename="VitairosRepository.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="21"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="21"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/data/VitairosRepository$borrarDatos$error$1" sourcefilename="VitairosRepository.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="140"/>
+<counter type="BRANCH" missed="0" covered="4"/>
+<counter type="LINE" missed="0" covered="3"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="140"/>
+<counter type="BRANCH" missed="0" covered="4"/>
+<counter type="LINE" missed="0" covered="3"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/data/VitairosRepository$borrarDatos$error$1$errorAgenda$1" sourcefilename="VitairosRepository.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="28"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="28"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/data/VitairosRepository$borrarDatos$error$1$errorAgenda$1$1" sourcefilename="VitairosRepository.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="54"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="54"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/data/VitairosRepository$borrarDatos$error$1$errorBitacora$1" sourcefilename="VitairosRepository.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="28"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="28"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/data/VitairosRepository$borrarDatos$error$1$errorBitacora$1$1" sourcefilename="VitairosRepository.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="54"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="54"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/data/VitairosRepository$cancelarCita$2" sourcefilename="VitairosRepository.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="1" covered="60"/>
+<counter type="BRANCH" missed="1" covered="1"/>
+<counter type="LINE" missed="0" covered="2"/>
+</method>
+<counter type="INSTRUCTION" missed="1" covered="60"/>
+<counter type="BRANCH" missed="1" covered="1"/>
+<counter type="LINE" missed="0" covered="2"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/data/VitairosRepository$cerrarSesion$2" sourcefilename="VitairosRepository.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="12"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="12"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/data/VitairosRepository$datos$1" sourcefilename="VitairosRepository.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="26" covered="0"/>
+<counter type="BRANCH" missed="2" covered="0"/>
+<counter type="LINE" missed="1" covered="0"/>
+</method>
+<counter type="INSTRUCTION" missed="26" covered="0"/>
+<counter type="BRANCH" missed="2" covered="0"/>
+<counter type="LINE" missed="1" covered="0"/>
+<counter type="METHOD" missed="1" covered="0"/>
+</class>
+<class name="cl/duoc/vitairosm/data/VitairosRepository$eliminarCita$2" sourcefilename="VitairosRepository.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="36"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="2"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="36"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="2"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/data/VitairosRepository$eliminarCita$2$1" sourcefilename="VitairosRepository.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="56"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="56"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/data/VitairosRepository$eliminarRegistro$2" sourcefilename="VitairosRepository.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="36"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="2"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="36"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="2"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/data/VitairosRepository$eliminarRegistro$2$1" sourcefilename="VitairosRepository.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="56"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="56"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/data/VitairosRepository$guardarCita$2" sourcefilename="VitairosRepository.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="109"/>
+<counter type="BRANCH" missed="0" covered="2"/>
+<counter type="LINE" missed="0" covered="4"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="109"/>
+<counter type="BRANCH" missed="0" covered="2"/>
+<counter type="LINE" missed="0" covered="4"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/data/VitairosRepository$guardarHora$2" sourcefilename="VitairosRepository.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="12"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="12"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/data/VitairosRepository$guardarModoOscuro$2" sourcefilename="VitairosRepository.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="13"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="13"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/data/VitairosRepository$guardarRecordatorios$2" sourcefilename="VitairosRepository.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="13"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="13"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/data/VitairosRepository$guardarRegistro$2" sourcefilename="VitairosRepository.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="92"/>
+<counter type="BRANCH" missed="0" covered="2"/>
+<counter type="LINE" missed="0" covered="4"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="92"/>
+<counter type="BRANCH" missed="0" covered="2"/>
+<counter type="LINE" missed="0" covered="4"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/data/VitairosRepository$importar$2" sourcefilename="VitairosRepository.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="145"/>
+<counter type="BRANCH" missed="0" covered="4"/>
+<counter type="LINE" missed="0" covered="4"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="145"/>
+<counter type="BRANCH" missed="0" covered="4"/>
+<counter type="LINE" missed="0" covered="4"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/data/VitairosRepository$importar$2$resultadoAgenda$1" sourcefilename="VitairosRepository.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="26"/>
+<counter type="BRANCH" missed="0" covered="2"/>
+<counter type="LINE" missed="0" covered="2"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="26"/>
+<counter type="BRANCH" missed="0" covered="2"/>
+<counter type="LINE" missed="0" covered="2"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/data/VitairosRepository$importar$2$resultadoAgenda$1$1" sourcefilename="VitairosRepository.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="102"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="3"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="102"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="3"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/data/VitairosRepository$importar$2$resultadoBitacora$1" sourcefilename="VitairosRepository.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="26"/>
+<counter type="BRANCH" missed="0" covered="2"/>
+<counter type="LINE" missed="0" covered="2"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="26"/>
+<counter type="BRANCH" missed="0" covered="2"/>
+<counter type="LINE" missed="0" covered="2"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/data/VitairosRepository$importar$2$resultadoBitacora$1$1" sourcefilename="VitairosRepository.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="102"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="3"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="102"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="3"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/data/VitairosRepository$importarDatosLocales$2" sourcefilename="VitairosRepository.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="16"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="16"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/data/VitairosRepository$iniciarSesion$2" sourcefilename="VitairosRepository.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="12"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="12"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/data/VitairosRepository$instalacion$preferencias$1" sourcefilename="VitairosRepository.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="11"/>
+<counter type="BRANCH" missed="1" covered="1"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="11"/>
+<counter type="BRANCH" missed="1" covered="1"/>
+<counter type="LINE" missed="0" covered="1"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/data/VitairosRepository$recargarAgenda$2" sourcefilename="VitairosRepository.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="35"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="35"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/data/VitairosRepository$recargarBitacora$2" sourcefilename="VitairosRepository.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="35"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="35"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/data/VitairosRepository$registrarUsuario$2" sourcefilename="VitairosRepository.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="13"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="2"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="13"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="2"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/data/VitairosRepository$reiniciarChat$2" sourcefilename="VitairosRepository.kt">
+<method name="invokeSuspend" desc="(Ljava/lang/Object;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="11"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="11"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/data/VitairosRepositoryKt" sourcefilename="VitairosRepository.kt">
+<method name="getDataStore" desc="(Landroid/content/Context;)Landroidx/datastore/core/DataStore;">
+<counter type="INSTRUCTION" missed="7" covered="0"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="1" covered="0"/>
+</method>
+<counter type="INSTRUCTION" missed="7" covered="0"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="1" covered="0"/>
+<counter type="METHOD" missed="1" covered="0"/>
+</class>
+<sourcefile name="LecturasRepository.kt">
+<line nr="6" mi="0" ci="14" mb="0" cb="0"/>
+<line nr="7" mi="0" ci="8" mb="0" cb="0"/>
+<line nr="8" mi="0" ci="8" mb="0" cb="0"/>
+<line nr="9" mi="0" ci="14" mb="0" cb="0"/>
+<line nr="12" mi="0" ci="17" mb="0" cb="0"/>
+<line nr="15" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="16" mi="0" ci="6" mb="0" cb="0"/>
+<line nr="18" mi="7" ci="0" mb="0" cb="0"/>
+<line nr="20" mi="0" ci="12" mb="0" cb="0"/>
+<line nr="22" mi="0" ci="6" mb="0" cb="0"/>
+<line nr="23" mi="0" ci="6" mb="0" cb="0"/>
+<line nr="26" mi="0" ci="13" mb="0" cb="2"/>
+<line nr="27" mi="1" ci="24" mb="1" cb="5"/>
+<line nr="28" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="29" mi="0" ci="27" mb="0" cb="2"/>
+<line nr="30" mi="0" ci="13" mb="1" cb="3"/>
+<line nr="31" mi="3" ci="27" mb="2" cb="8"/>
+<line nr="32" mi="0" ci="8" mb="0" cb="2"/>
+<line nr="33" mi="2" ci="36" mb="1" cb="9"/>
+<line nr="34" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="35" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="36" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="37" mi="0" ci="14" mb="0" cb="0"/>
+<line nr="38" mi="0" ci="1" mb="0" cb="0"/>
+<counter type="INSTRUCTION" missed="13" covered="276"/>
+<counter type="BRANCH" missed="5" covered="31"/>
+<counter type="LINE" missed="1" covered="23"/>
+</sourcefile>
+<sourcefile name="Json.kt">
+<line nr="13" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="14" mi="0" ci="11" mb="0" cb="0"/>
+<line nr="15" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="19" mi="0" ci="12" mb="0" cb="4"/>
+<line nr="20" mi="0" ci="17" mb="0" cb="0"/>
+<line nr="21" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="22" mi="0" ci="19" mb="0" cb="0"/>
+<line nr="23" mi="2" ci="7" mb="1" cb="1"/>
+<line nr="26" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="27" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="28" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="29" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="30" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="31" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="32" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="35" mi="0" ci="12" mb="0" cb="4"/>
+<line nr="36" mi="0" ci="17" mb="0" cb="0"/>
+<line nr="37" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="38" mi="0" ci="30" mb="0" cb="0"/>
+<line nr="39" mi="2" ci="5" mb="1" cb="1"/>
+<line nr="42" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="43" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="44" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="45" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="46" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="47" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="48" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="51" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="52" mi="0" ci="27" mb="0" cb="0"/>
+<line nr="55" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="56" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="57" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="58" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="59" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="60" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="61" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="62" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="63" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="64" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="67" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="68" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="69" mi="0" ci="6" mb="0" cb="0"/>
+<line nr="70" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="71" mi="0" ci="6" mb="0" cb="0"/>
+<line nr="72" mi="0" ci="6" mb="0" cb="0"/>
+<line nr="73" mi="0" ci="6" mb="0" cb="0"/>
+<line nr="74" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="75" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="76" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="80" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="81" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="82" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="83" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="84" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="85" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="86" mi="0" ci="8" mb="0" cb="0"/>
+<line nr="89" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="90" mi="0" ci="13" mb="0" cb="0"/>
+<line nr="91" mi="0" ci="6" mb="0" cb="0"/>
+<line nr="92" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="93" mi="0" ci="6" mb="0" cb="0"/>
+<line nr="94" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="95" mi="2" ci="40" mb="1" cb="1"/>
+<counter type="INSTRUCTION" missed="6" covered="428"/>
+<counter type="BRANCH" missed="3" covered="11"/>
+<counter type="LINE" missed="0" covered="63"/>
+</sourcefile>
+<sourcefile name="DatosPrueba.kt">
+<line nr="12" mi="6" ci="0" mb="0" cb="0"/>
+<line nr="14" mi="0" ci="12" mb="0" cb="0"/>
+<line nr="15" mi="0" ci="29" mb="0" cb="0"/>
+<line nr="16" mi="0" ci="11" mb="0" cb="0"/>
+<line nr="17" mi="0" ci="11" mb="0" cb="0"/>
+<line nr="18" mi="0" ci="11" mb="0" cb="0"/>
+<line nr="19" mi="0" ci="11" mb="0" cb="0"/>
+<line nr="20" mi="0" ci="11" mb="0" cb="0"/>
+<line nr="21" mi="0" ci="11" mb="0" cb="0"/>
+<line nr="22" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="23" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="24" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="25" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="26" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="27" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="28" mi="0" ci="11" mb="0" cb="0"/>
+<line nr="29" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="32" mi="0" ci="9" mb="0" cb="0"/>
+<line nr="33" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="34" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="35" mi="0" ci="28" mb="0" cb="0"/>
+<line nr="36" mi="0" ci="20" mb="0" cb="0"/>
+<counter type="INSTRUCTION" missed="6" covered="198"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="1" covered="21"/>
+</sourcefile>
+<sourcefile name="VitairosRepository.kt">
+<line nr="31" mi="7" ci="0" mb="0" cb="0"/>
+<line nr="33" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="34" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="35" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="36" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="38" mi="2" ci="0" mb="0" cb="0"/>
+<line nr="39" mi="7" ci="0" mb="0" cb="0"/>
+<line nr="40" mi="4" ci="0" mb="0" cb="0"/>
+<line nr="41" mi="3" ci="0" mb="0" cb="0"/>
+<line nr="44" mi="0" ci="6" mb="0" cb="0"/>
+<line nr="45" mi="0" ci="6" mb="0" cb="0"/>
+<line nr="48" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="49" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="50" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="51" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="52" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="53" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="54" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="55" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="56" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="57" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="60" mi="0" ci="11" mb="0" cb="0"/>
+<line nr="61" mi="26" ci="0" mb="2" cb="0"/>
+<line nr="64" mi="0" ci="9" mb="0" cb="0"/>
+<line nr="65" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="66" mi="0" ci="1" mb="0" cb="2"/>
+<line nr="67" mi="0" ci="1" mb="0" cb="2"/>
+<line nr="68" mi="0" ci="1" mb="0" cb="2"/>
+<line nr="69" mi="0" ci="1" mb="0" cb="2"/>
+<line nr="70" mi="0" ci="1" mb="0" cb="2"/>
+<line nr="71" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="74" mi="0" ci="9" mb="0" cb="0"/>
+<line nr="76" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="77" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="79" mi="0" ci="10" mb="0" cb="0"/>
+<line nr="80" mi="0" ci="10" mb="0" cb="0"/>
+<line nr="82" mi="0" ci="9" mb="0" cb="0"/>
+<line nr="85" mi="0" ci="26" mb="0" cb="0"/>
+<line nr="89" mi="0" ci="15" mb="0" cb="0"/>
+<line nr="90" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="91" mi="0" ci="6" mb="0" cb="0"/>
+<line nr="96" mi="0" ci="26" mb="0" cb="0"/>
+<line nr="100" mi="0" ci="26" mb="0" cb="0"/>
+<line nr="104" mi="0" ci="28" mb="0" cb="0"/>
+<line nr="108" mi="0" ci="28" mb="0" cb="0"/>
+<line nr="112" mi="0" ci="27" mb="0" cb="0"/>
+<line nr="116" mi="0" ci="21" mb="0" cb="2"/>
+<line nr="117" mi="0" ci="15" mb="0" cb="0"/>
+<line nr="118" mi="0" ci="11" mb="1" cb="1"/>
+<line nr="120" mi="9" ci="6" mb="1" cb="1"/>
+<line nr="123" mi="0" ci="10" mb="0" cb="0"/>
+<line nr="124" mi="0" ci="35" mb="0" cb="0"/>
+<line nr="127" mi="0" ci="10" mb="0" cb="0"/>
+<line nr="128" mi="0" ci="35" mb="0" cb="0"/>
+<line nr="131" mi="0" ci="12" mb="0" cb="0"/>
+<line nr="132" mi="0" ci="14" mb="0" cb="0"/>
+<line nr="133" mi="0" ci="6" mb="0" cb="0"/>
+<line nr="134" mi="0" ci="56" mb="0" cb="2"/>
+<line nr="135" mi="0" ci="16" mb="0" cb="0"/>
+<line nr="138" mi="0" ci="11" mb="0" cb="0"/>
+<line nr="139" mi="0" ci="79" mb="0" cb="0"/>
+<line nr="140" mi="0" ci="13" mb="0" cb="0"/>
+<line nr="143" mi="0" ci="12" mb="0" cb="0"/>
+<line nr="144" mi="0" ci="14" mb="0" cb="0"/>
+<line nr="145" mi="0" ci="6" mb="0" cb="0"/>
+<line nr="146" mi="0" ci="56" mb="0" cb="2"/>
+<line nr="147" mi="0" ci="33" mb="0" cb="0"/>
+<line nr="150" mi="0" ci="11" mb="0" cb="0"/>
+<line nr="151" mi="0" ci="43" mb="0" cb="0"/>
+<line nr="152" mi="1" ci="17" mb="1" cb="1"/>
+<line nr="155" mi="0" ci="11" mb="0" cb="0"/>
+<line nr="156" mi="0" ci="79" mb="0" cb="0"/>
+<line nr="157" mi="0" ci="13" mb="0" cb="0"/>
+<line nr="162" mi="0" ci="15" mb="0" cb="0"/>
+<line nr="164" mi="0" ci="6" mb="0" cb="2"/>
+<line nr="169" mi="0" ci="38" mb="0" cb="0"/>
+<line nr="173" mi="0" ci="25" mb="0" cb="0"/>
+<line nr="176" mi="0" ci="13" mb="0" cb="0"/>
+<line nr="178" mi="0" ci="9" mb="1" cb="5"/>
+<line nr="181" mi="0" ci="11" mb="0" cb="0"/>
+<line nr="182" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="183" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="184" mi="0" ci="23" mb="0" cb="0"/>
+<line nr="185" mi="0" ci="2" mb="0" cb="2"/>
+<line nr="186" mi="0" ci="46" mb="0" cb="0"/>
+<line nr="188" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="191" mi="0" ci="10" mb="0" cb="0"/>
+<line nr="192" mi="0" ci="16" mb="0" cb="0"/>
+<line nr="193" mi="0" ci="5" mb="0" cb="2"/>
+<line nr="194" mi="0" ci="21" mb="0" cb="0"/>
+<line nr="195" mi="0" ci="11" mb="0" cb="0"/>
+<line nr="196" mi="0" ci="57" mb="0" cb="0"/>
+<line nr="197" mi="0" ci="34" mb="0" cb="0"/>
+<line nr="200" mi="0" ci="16" mb="0" cb="0"/>
+<line nr="201" mi="0" ci="5" mb="0" cb="2"/>
+<line nr="202" mi="0" ci="21" mb="0" cb="0"/>
+<line nr="203" mi="0" ci="11" mb="0" cb="0"/>
+<line nr="204" mi="0" ci="57" mb="0" cb="0"/>
+<line nr="205" mi="0" ci="34" mb="0" cb="0"/>
+<line nr="208" mi="0" ci="99" mb="0" cb="2"/>
+<line nr="209" mi="0" ci="14" mb="0" cb="2"/>
+<line nr="213" mi="0" ci="14" mb="0" cb="0"/>
+<line nr="214" mi="0" ci="96" mb="0" cb="0"/>
+<line nr="215" mi="0" ci="96" mb="0" cb="0"/>
+<line nr="216" mi="0" ci="112" mb="0" cb="4"/>
+<line nr="218" mi="0" ci="41" mb="0" cb="2"/>
+<line nr="219" mi="0" ci="2" mb="0" cb="0"/>
+<counter type="INSTRUCTION" missed="59" covered="1952"/>
+<counter type="BRANCH" missed="6" covered="42"/>
+<counter type="LINE" missed="6" covered="117"/>
+</sourcefile>
+<counter type="INSTRUCTION" missed="84" covered="2854"/>
+<counter type="BRANCH" missed="14" covered="84"/>
+<counter type="LINE" missed="8" covered="224"/>
+<counter type="METHOD" missed="5" covered="91"/>
+<counter type="CLASS" missed="2" covered="39"/>
+</package>
+<package name="cl/duoc/vitairosm/util">
+<class name="cl/duoc/vitairosm/util/Formato" sourcefilename="Formato.kt">
+<method name="aFecha" desc="(J)Ljava/time/LocalDate;">
+<counter type="INSTRUCTION" missed="0" covered="8"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="&lt;clinit&gt;" desc="()V">
+<counter type="INSTRUCTION" missed="0" covered="8"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="inicialDia" desc="(Ljava/time/LocalDate;)Ljava/lang/String;">
+<counter type="INSTRUCTION" missed="0" covered="13"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="fechaHora" desc="(J)Ljava/lang/String;">
+<counter type="INSTRUCTION" missed="0" covered="13"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="fechaCorta" desc="(Ljava/lang/String;)Ljava/lang/String;">
+<counter type="INSTRUCTION" missed="0" covered="10"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="codigoCorto" desc="(Ljava/lang/String;)Ljava/lang/String;">
+<counter type="INSTRUCTION" missed="0" covered="8"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="hoyLegible" desc="()Ljava/lang/String;">
+<counter type="INSTRUCTION" missed="2" covered="51"/>
+<counter type="BRANCH" missed="2" covered="2"/>
+<counter type="LINE" missed="0" covered="2"/>
+</method>
+<counter type="INSTRUCTION" missed="2" covered="111"/>
+<counter type="BRANCH" missed="2" covered="2"/>
+<counter type="LINE" missed="0" covered="8"/>
+<counter type="METHOD" missed="0" covered="7"/>
+</class>
+<class name="cl/duoc/vitairosm/util/Seguridad" sourcefilename="Seguridad.kt">
+<method name="aHex" desc="([B)Ljava/lang/String;">
+<counter type="INSTRUCTION" missed="0" covered="33"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="&lt;clinit&gt;" desc="()V">
+<counter type="INSTRUCTION" missed="0" covered="40"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="3"/>
+</method>
+<method name="normalizar" desc="(Ljava/lang/String;)Ljava/lang/String;">
+<counter type="INSTRUCTION" missed="0" covered="25"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="2"/>
+</method>
+<method name="detectarSenalesDeRiesgo" desc="(Ljava/lang/String;)Z">
+<counter type="INSTRUCTION" missed="0" covered="17"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="2"/>
+</method>
+<method name="generarSal" desc="()Ljava/lang/String;">
+<counter type="INSTRUCTION" missed="0" covered="11"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="3"/>
+</method>
+<method name="hash" desc="(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;">
+<counter type="INSTRUCTION" missed="0" covered="16"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="3"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="142"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="14"/>
+<counter type="METHOD" missed="0" covered="6"/>
+</class>
+<sourcefile name="Seguridad.kt">
+<line nr="8" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="9" mi="0" ci="28" mb="0" cb="0"/>
+<line nr="10" mi="0" ci="8" mb="0" cb="0"/>
+<line nr="14" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="15" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="16" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="20" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="21" mi="0" ci="12" mb="0" cb="0"/>
+<line nr="22" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="25" mi="0" ci="14" mb="0" cb="0"/>
+<line nr="26" mi="0" ci="11" mb="0" cb="0"/>
+<line nr="29" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="30" mi="0" ci="13" mb="0" cb="0"/>
+<line nr="33" mi="0" ci="33" mb="0" cb="0"/>
+<counter type="INSTRUCTION" missed="0" covered="142"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="14"/>
+</sourcefile>
+<sourcefile name="Formato.kt">
+<line nr="13" mi="0" ci="8" mb="0" cb="0"/>
+<line nr="16" mi="0" ci="13" mb="0" cb="0"/>
+<line nr="19" mi="0" ci="10" mb="0" cb="0"/>
+<line nr="22" mi="0" ci="9" mb="0" cb="0"/>
+<line nr="23" mi="2" ci="42" mb="2" cb="2"/>
+<line nr="26" mi="0" ci="8" mb="0" cb="0"/>
+<line nr="29" mi="0" ci="13" mb="0" cb="0"/>
+<line nr="31" mi="0" ci="8" mb="0" cb="0"/>
+<counter type="INSTRUCTION" missed="2" covered="111"/>
+<counter type="BRANCH" missed="2" covered="2"/>
+<counter type="LINE" missed="0" covered="8"/>
+</sourcefile>
+<counter type="INSTRUCTION" missed="2" covered="253"/>
+<counter type="BRANCH" missed="2" covered="2"/>
+<counter type="LINE" missed="0" covered="22"/>
+<counter type="METHOD" missed="0" covered="13"/>
+<counter type="CLASS" missed="0" covered="2"/>
+</package>
+<package name="cl/duoc/vitairosm/data/remote">
+<class name="cl/duoc/vitairosm/data/remote/ColeccionRemota" sourcefilename="ColeccionRemota.kt">
+<method name="detalle" desc="(Lretrofit2/HttpException;)Ljava/lang/String;">
+<counter type="INSTRUCTION" missed="50" covered="0"/>
+<counter type="BRANCH" missed="12" covered="0"/>
+<counter type="LINE" missed="3" covered="0"/>
+</method>
+<method name="ejecutar" desc="(Lkotlin/jvm/functions/Function2;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="0" covered="158"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="10"/>
+</method>
+<method name="&lt;init&gt;" desc="(Ljava/lang/String;)V">
+<counter type="INSTRUCTION" missed="0" covered="29"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="4"/>
+</method>
+<method name="mensajeDeError" desc="(Ljava/lang/Exception;Ljava/lang/String;)Ljava/lang/String;">
+<counter type="INSTRUCTION" missed="22" covered="21"/>
+<counter type="BRANCH" missed="8" covered="3"/>
+<counter type="LINE" missed="4" covered="4"/>
+</method>
+<counter type="INSTRUCTION" missed="72" covered="208"/>
+<counter type="BRANCH" missed="20" covered="3"/>
+<counter type="LINE" missed="7" covered="18"/>
+<counter type="METHOD" missed="1" covered="3"/>
+</class>
+<class name="cl/duoc/vitairosm/data/remote/ColeccionRemota$Problema" sourcefilename="ColeccionRemota.kt">
+<method name="&lt;init&gt;" desc="(Ljava/lang/String;)V">
+<counter type="INSTRUCTION" missed="7" covered="0"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="1" covered="0"/>
+</method>
+<counter type="INSTRUCTION" missed="7" covered="0"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="1" covered="0"/>
+<counter type="METHOD" missed="1" covered="0"/>
+</class>
+<class name="cl/duoc/vitairosm/data/remote/EstadoRemoto" sourcefilename="ColeccionRemota.kt">
+<method name="&lt;init&gt;" desc="(Ljava/util/List;ZLjava/lang/String;)V">
+<counter type="INSTRUCTION" missed="0" covered="21"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="3"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="21"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="3"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/data/remote/Importacion" sourcefilename="VitairosApi.kt">
+<method name="&lt;init&gt;" desc="(Ljava/util/List;)V">
+<counter type="INSTRUCTION" missed="0" covered="7"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="7"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/data/remote/LibroOpenLibrary" sourcefilename="OpenLibraryApi.kt">
+<method name="&lt;init&gt;" desc="(Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)V">
+<counter type="INSTRUCTION" missed="0" covered="17"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="4"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="17"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="4"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/data/remote/RespuestaOpenLibrary" sourcefilename="OpenLibraryApi.kt">
+<method name="&lt;init&gt;" desc="(Ljava/util/List;)V">
+<counter type="INSTRUCTION" missed="0" covered="7"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="2"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="7"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="2"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/data/remote/VitairosApi" sourcefilename="VitairosApi.kt">
+<method name="getAgenda" desc="()Lcl/duoc/vitairosm/data/remote/AgendaApi;">
+<counter type="INSTRUCTION" missed="13" covered="0"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="1" covered="0"/>
+</method>
+<method name="getBitacora" desc="()Lcl/duoc/vitairosm/data/remote/BitacoraApi;">
+<counter type="INSTRUCTION" missed="13" covered="0"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="1" covered="0"/>
+</method>
+<method name="&lt;clinit&gt;" desc="()V">
+<counter type="INSTRUCTION" missed="11" covered="0"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="4" covered="0"/>
+</method>
+<method name="getOpenLibrary" desc="()Lcl/duoc/vitairosm/data/remote/OpenLibraryApi;">
+<counter type="INSTRUCTION" missed="15" covered="0"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="1" covered="0"/>
+</method>
+<method name="crear" desc="(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;">
+<counter type="INSTRUCTION" missed="13" covered="0"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="6" covered="0"/>
+</method>
+<counter type="INSTRUCTION" missed="65" covered="0"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="13" covered="0"/>
+<counter type="METHOD" missed="5" covered="0"/>
+</class>
+<sourcefile name="OpenLibraryApi.kt">
+<line nr="14" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="15" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="18" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="19" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="20" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="21" mi="0" ci="5" mb="0" cb="0"/>
+<counter type="INSTRUCTION" missed="0" covered="24"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="6"/>
+</sourcefile>
+<sourcefile name="VitairosApi.kt">
+<line nr="20" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="66" mi="3" ci="0" mb="0" cb="0"/>
+<line nr="67" mi="3" ci="0" mb="0" cb="0"/>
+<line nr="68" mi="3" ci="0" mb="0" cb="0"/>
+<line nr="69" mi="2" ci="0" mb="0" cb="0"/>
+<line nr="71" mi="13" ci="0" mb="0" cb="0"/>
+<line nr="72" mi="13" ci="0" mb="0" cb="0"/>
+<line nr="73" mi="15" ci="0" mb="0" cb="0"/>
+<line nr="75" mi="3" ci="0" mb="0" cb="0"/>
+<line nr="76" mi="2" ci="0" mb="0" cb="0"/>
+<line nr="77" mi="2" ci="0" mb="0" cb="0"/>
+<line nr="78" mi="3" ci="0" mb="0" cb="0"/>
+<line nr="79" mi="1" ci="0" mb="0" cb="0"/>
+<line nr="80" mi="2" ci="0" mb="0" cb="0"/>
+<counter type="INSTRUCTION" missed="65" covered="7"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="13" covered="1"/>
+</sourcefile>
+<sourcefile name="ColeccionRemota.kt">
+<line nr="14" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="15" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="16" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="19" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="20" mi="0" ci="6" mb="0" cb="0"/>
+<line nr="21" mi="0" ci="11" mb="0" cb="0"/>
+<line nr="22" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="24" mi="0" ci="46" mb="0" cb="0"/>
+<line nr="25" mi="0" ci="12" mb="0" cb="0"/>
+<line nr="27" mi="0" ci="29" mb="0" cb="0"/>
+<line nr="28" mi="0" ci="11" mb="0" cb="0"/>
+<line nr="29" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="33" mi="0" ci="6" mb="0" cb="0"/>
+<line nr="34" mi="0" ci="12" mb="0" cb="0"/>
+<line nr="35" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="37" mi="0" ci="37" mb="0" cb="0"/>
+<line nr="38" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="41" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="42" mi="0" ci="7" mb="3" cb="2"/>
+<line nr="43" mi="9" ci="0" mb="2" cb="0"/>
+<line nr="44" mi="2" ci="0" mb="0" cb="0"/>
+<line nr="45" mi="9" ci="0" mb="2" cb="0"/>
+<line nr="46" mi="0" ci="6" mb="0" cb="0"/>
+<line nr="48" mi="0" ci="6" mb="1" cb="1"/>
+<line nr="49" mi="2" ci="0" mb="0" cb="0"/>
+<line nr="53" mi="28" ci="0" mb="6" cb="0"/>
+<line nr="54" mi="19" ci="0" mb="6" cb="0"/>
+<line nr="56" mi="3" ci="0" mb="0" cb="0"/>
+<line nr="59" mi="7" ci="0" mb="0" cb="0"/>
+<counter type="INSTRUCTION" missed="79" covered="229"/>
+<counter type="BRANCH" missed="20" covered="3"/>
+<counter type="LINE" missed="8" covered="21"/>
+</sourcefile>
+<counter type="INSTRUCTION" missed="144" covered="260"/>
+<counter type="BRANCH" missed="20" covered="3"/>
+<counter type="LINE" missed="21" covered="28"/>
+<counter type="METHOD" missed="7" covered="7"/>
+<counter type="CLASS" missed="2" covered="5"/>
+</package>
+<package name="cl/duoc/vitairosm/model">
+<class name="cl/duoc/vitairosm/model/AccionSugerida" sourcefilename="Modelos.kt">
+<method name="&lt;clinit&gt;" desc="()V">
+<counter type="INSTRUCTION" missed="0" covered="36"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="36"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/model/Campo" sourcefilename="Modelos.kt">
+<method name="escribir" desc="(Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Lcl/duoc/vitairosm/model/Campo;">
+<counter type="INSTRUCTION" missed="0" covered="29"/>
+<counter type="BRANCH" missed="0" covered="6"/>
+<counter type="LINE" missed="0" covered="4"/>
+</method>
+<method name="revisar" desc="(Lkotlin/jvm/functions/Function1;)Lcl/duoc/vitairosm/model/Campo;">
+<counter type="INSTRUCTION" missed="0" covered="17"/>
+<counter type="BRANCH" missed="0" covered="2"/>
+<counter type="LINE" missed="0" covered="2"/>
+</method>
+<method name="&lt;init&gt;" desc="(Ljava/lang/String;Ljava/lang/String;Z)V">
+<counter type="INSTRUCTION" missed="0" covered="21"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="3"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="67"/>
+<counter type="BRANCH" missed="0" covered="8"/>
+<counter type="LINE" missed="0" covered="9"/>
+<counter type="METHOD" missed="0" covered="3"/>
+</class>
+<class name="cl/duoc/vitairosm/model/Catalogos" sourcefilename="Catalogos.kt">
+<method name="getANIMOS" desc="()Ljava/util/List;">
+<counter type="INSTRUCTION" missed="0" covered="3"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="getDOMINIOS" desc="()Ljava/util/List;">
+<counter type="INSTRUCTION" missed="0" covered="27"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="profesional" desc="(I)Lcl/duoc/vitairosm/model/Profesional;">
+<counter type="INSTRUCTION" missed="0" covered="12"/>
+<counter type="BRANCH" missed="0" covered="2"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="&lt;clinit&gt;" desc="()V">
+<counter type="INSTRUCTION" missed="0" covered="250"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="32"/>
+</method>
+<method name="getPROFESIONALES" desc="()Ljava/util/List;">
+<counter type="INSTRUCTION" missed="0" covered="3"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="getLINEAS_AYUDA" desc="()Ljava/util/List;">
+<counter type="INSTRUCTION" missed="0" covered="3"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<method name="getRECURSOS" desc="()Ljava/util/List;">
+<counter type="INSTRUCTION" missed="0" covered="5"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="303"/>
+<counter type="BRANCH" missed="0" covered="2"/>
+<counter type="LINE" missed="0" covered="38"/>
+<counter type="METHOD" missed="0" covered="7"/>
+</class>
+<class name="cl/duoc/vitairosm/model/Cita" sourcefilename="Modelos.kt">
+<method name="&lt;init&gt;" desc="(Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcl/duoc/vitairosm/model/EstadoCita;JZ)V">
+<counter type="INSTRUCTION" missed="0" covered="42"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="9"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="42"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="9"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/model/EstadoCita" sourcefilename="Modelos.kt">
+<method name="&lt;clinit&gt;" desc="()V">
+<counter type="INSTRUCTION" missed="0" covered="27"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="3"/>
+</method>
+<method name="&lt;init&gt;" desc="(Ljava/lang/String;ILjava/lang/String;)V">
+<counter type="INSTRUCTION" missed="0" covered="9"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="36"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="4"/>
+<counter type="METHOD" missed="0" covered="2"/>
+</class>
+<class name="cl/duoc/vitairosm/model/LineaAyuda" sourcefilename="Modelos.kt">
+<method name="&lt;init&gt;" desc="(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V">
+<counter type="INSTRUCTION" missed="0" covered="22"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="5"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="22"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="5"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/model/MensajeChat" sourcefilename="Modelos.kt">
+<method name="&lt;init&gt;" desc="(Ljava/lang/String;ZLjava/lang/String;JLcl/duoc/vitairosm/model/AccionSugerida;)V">
+<counter type="INSTRUCTION" missed="0" covered="27"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="6"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="27"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="6"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/model/PreferenciasApp" sourcefilename="Modelos.kt">
+<method name="&lt;init&gt;" desc="(ZZZZLjava/lang/String;)V">
+<counter type="INSTRUCTION" missed="0" covered="35"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="5"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="35"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="5"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/model/Profesional" sourcefilename="Modelos.kt">
+<method name="&lt;init&gt;" desc="(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)V">
+<counter type="INSTRUCTION" missed="0" covered="27"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="6"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="27"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="6"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/model/Recurso" sourcefilename="Modelos.kt">
+<method name="&lt;init&gt;" desc="(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V">
+<counter type="INSTRUCTION" missed="0" covered="17"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="4"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="17"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="4"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/model/RegistroEmocional" sourcefilename="Modelos.kt">
+<method name="&lt;init&gt;" desc="(Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;J)V">
+<counter type="INSTRUCTION" missed="0" covered="27"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="6"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="27"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="6"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/model/Slot" sourcefilename="Modelos.kt">
+<method name="&lt;init&gt;" desc="(Ljava/lang/String;Z)V">
+<counter type="INSTRUCTION" missed="0" covered="12"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="12"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="1"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<class name="cl/duoc/vitairosm/model/Usuario" sourcefilename="Modelos.kt">
+<method name="&lt;init&gt;" desc="(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)V">
+<counter type="INSTRUCTION" missed="0" covered="27"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="6"/>
+</method>
+<counter type="INSTRUCTION" missed="0" covered="27"/>
+<counter type="BRANCH" missed="0" covered="0"/>
+<counter type="LINE" missed="0" covered="6"/>
+<counter type="METHOD" missed="0" covered="1"/>
+</class>
+<sourcefile name="Modelos.kt">
+<line nr="5" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="6" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="7" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="8" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="9" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="10" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="13" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="14" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="15" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="16" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="17" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="18" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="21" mi="0" ci="9" mb="0" cb="0"/>
+<line nr="23" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="25" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="27" mi="0" ci="13" mb="0" cb="0"/>
+<line nr="30" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="31" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="32" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="33" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="34" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="35" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="36" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="37" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="38" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="41" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="42" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="43" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="44" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="45" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="46" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="49" mi="0" ci="36" mb="0" cb="0"/>
+<line nr="51" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="52" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="53" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="54" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="55" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="56" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="60" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="61" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="62" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="63" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="64" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="67" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="68" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="69" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="70" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="71" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="74" mi="0" ci="2" mb="0" cb="0"/>
+<line nr="75" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="76" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="77" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="80" mi="0" ci="12" mb="0" cb="0"/>
+<line nr="83" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="84" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="85" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="88" mi="0" ci="6" mb="0" cb="4"/>
+<line nr="89" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="90" mi="0" ci="11" mb="0" cb="2"/>
+<line nr="92" mi="0" ci="7" mb="0" cb="0"/>
+<line nr="97" mi="0" ci="6" mb="0" cb="0"/>
+<line nr="98" mi="0" ci="11" mb="0" cb="2"/>
+<counter type="INSTRUCTION" missed="0" covered="375"/>
+<counter type="BRANCH" missed="0" covered="8"/>
+<counter type="LINE" missed="0" covered="62"/>
+</sourcefile>
+<sourcefile name="Catalogos.kt">
+<line nr="4" mi="0" ci="27" mb="0" cb="0"/>
+<line nr="6" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="7" mi="0" ci="19" mb="0" cb="0"/>
+<line nr="8" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="9" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="10" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="11" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="14" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="15" mi="0" ci="41" mb="0" cb="0"/>
+<line nr="16" mi="0" ci="29" mb="0" cb="0"/>
+<line nr="17" mi="0" ci="29" mb="0" cb="0"/>
+<line nr="18" mi="0" ci="29" mb="0" cb="0"/>
+<line nr="21" mi="0" ci="12" mb="0" cb="2"/>
+<line nr="23" mi="0" ci="3" mb="0" cb="0"/>
+<line nr="24" mi="0" ci="18" mb="0" cb="0"/>
+<line nr="25" mi="0" ci="8" mb="0" cb="0"/>
+<line nr="26" mi="0" ci="8" mb="0" cb="0"/>
+<line nr="29" mi="0" ci="5" mb="0" cb="0"/>
+<line nr="30" mi="0" ci="18" mb="0" cb="0"/>
+<line nr="31" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="32" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="33" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="35" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="36" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="37" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="38" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="40" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="41" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="42" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="43" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="45" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="46" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="47" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="48" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="50" mi="0" ci="4" mb="0" cb="0"/>
+<line nr="51" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="52" mi="0" ci="1" mb="0" cb="0"/>
+<line nr="53" mi="0" ci="1" mb="0" cb="0"/>
+<counter type="INSTRUCTION" missed="0" covered="303"/>
+<counter type="BRANCH" missed="0" covered="2"/>
+<counter type="LINE" missed="0" covered="38"/>
+</sourcefile>
+<counter type="INSTRUCTION" missed="0" covered="678"/>
+<counter type="BRANCH" missed="0" covered="10"/>
+<counter type="LINE" missed="0" covered="100"/>
+<counter type="METHOD" missed="0" covered="22"/>
+<counter type="CLASS" missed="0" covered="13"/>
+</package>
+<counter type="INSTRUCTION" missed="252" covered="9264"/>
+<counter type="BRANCH" missed="64" covered="327"/>
+<counter type="LINE" missed="31" covered="912"/>
+<counter type="METHOD" missed="12" covered="275"/>
+<counter type="CLASS" missed="4" covered="107"/>
+</report>
